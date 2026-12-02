@@ -5,7 +5,7 @@ let handler = async (m, { command }) => {
 	let hash = m.quoted.fileSha256;
 	if (!(hash in sticker)) throw 'البصمة غير موجودة في قاعدة البيانات';
 	sticker[hash].locked = !/^(فتح|un)/i.test(command);
-	m.reply('Done!');
+	m.reply('تم!');
 };
 handler.help = ['قفل_أمر', 'فتح_أمر'];
 handler.tags = ['قاعدة'];

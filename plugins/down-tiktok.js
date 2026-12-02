@@ -7,7 +7,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 		if (parseUrl) {
 			m.react('🔁');
 			let res = await (await fetch(`https://www.tikwm.com/api/?url=${parseUrl}&hd=1`)).json();
-			if (!res || !res.data) 'فشل جلب البيانات من تيك توك.';
+			if (!res || !res.data) throw 'فشل جلب البيانات من تيك توك، جرّب رابطًا آخر أو حاول لاحقًا.';
 
 			let data = res.data;
 			await m.reply(`# *تحميل من تيك توك*\n\n> *العنوان*: ${data.title}\n> *المنطقة*: ${data.region}\n> *المدة*: ${formatDuration(data.duration)}\n> *المشاهدات*: ${formatNumber(data.play_count)}\n> *التعليقات*: ${formatNumber(data.comment_count)}\n> *المشاركات*: ${formatNumber(data.share_count)}\n> *الرافع*: ${data.author.nickname || data.author.unique_id}\n\nجارٍ الإرسال.....`);

@@ -27,7 +27,7 @@ let handler = async (m, { conn, args, command, usedPrefix }) => {
 		} else conn.reply(m.chat, `مالك لا يكفي للكازينو، يرجى *.استلام* أولًا!`.trim(), m);
 	} catch (e) {
 		console.log(e);
-		m.reply('Error!!');
+		m.reply('خطأ!!');
 	} finally {
 		delete conn.casino[m.chat];
 	}

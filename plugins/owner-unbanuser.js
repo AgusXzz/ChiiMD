@@ -3,9 +3,9 @@ let handler = async (m, { text }) => {
 	let who;
 	if (m.isGroup) who = m.mentionedJid[0];
 	else who = m.chat;
-	if (!who) throw 'Tag??';
+	if (!who) throw 'أشر إلى مستخدم!';
 	global.db.data.users[who].banned = false;
-	m.reply('Success!');
+	m.reply('تم بنجاح!');
 };
 handler.help = ['فك_حظر']
 handler.tags = ['مالك']

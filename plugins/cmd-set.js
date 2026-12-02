@@ -12,7 +12,7 @@ let handler = async (m, { text, usedPrefix, command }) => {
 		at: Date.now(),
 		locked: false,
 	};
-	m.reply(`Success!`);
+	m.reply(`تم بنجاح!`);
 };
 
 handler.help = ['تعيين_أمر <النص>'];

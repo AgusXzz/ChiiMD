@@ -2,7 +2,7 @@ import path from 'path';
 
 let handler = async (m, { conn }) => {
 	let text = m.quoted ? m.quoted?.text : m?.text;
-	if (!text) throw 'Url?';
+	if (!text) throw 'أدخل رابطًا!';
 	if (!/^https?:\/\//i.test(text)) text = text.match(/https?:\/\/\S+/i)?.[0];
 
 	const controller = new AbortController();

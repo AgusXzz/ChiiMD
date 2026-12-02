@@ -10,6 +10,7 @@ let handler = async (m, { conn, args }) => {
 		throw `*استخدم أحد هذه الأوامر*\n\n1 *.دافونت بحث [اسم_الخط]*\n   للبحث عن خط بالاسم.\n\n2 *.دافونت تحميل [رابط_التحميل]*\n   لتحميل الخط من رابط نتيجة البحث.\n\n*مثال :*\n.دافونت بحث fancy\n.دافونت تحميل https://dl.dafont.com/dl/?f=fancy_nancy_2`;
 
 	switch (cmd) {
+		case 'بحث':
 		case 'search':
 			if (!args[1]) throw 'ماذا تريد أن تبحث عنه في Dafont؟';
 			const query = args[1];
@@ -33,6 +34,7 @@ let handler = async (m, { conn, args }) => {
 			}
 			break;
 
+		case 'تحميل':
 		case 'dl':
 			if (!args[1]) throw 'أين الرابط؟';
 			const url = args[1];
@@ -78,23 +80,23 @@ async function dafont(query) {
 	const result = [];
 
 	$('.lv1left.dfbg').each((_, el) => {
-		const text = $(el).text().replace(/\s+/g, ' ').trim();
+		const node = $(el);
+		const text = node.text().replace(/\s+/g, ' ').trim();
 
-		const name = text.split(' by ')[0];
-		const creator = text.split(' by ')[1] || '-';
+		const name = text.split(' by ')[0].trim();
+		const creator = text.split(' by ')[1]?.trim() || '-';
 
-		const total_down = $(el).parent().find('.light').first().text().trim();
+		const total_down = node.nextAll('div.lv2right').first().find('span.light').text().trim();
 
-		const link = $(el).parent().find('a.dl').attr('href');
+		const href = node.nextAll('div.dlbox').first().find('a.dl').attr('href');
+		if (!href) return;
 
-		if (link) {
-			result.push({
-				name,
-				creator,
-				total_down,
-				link: 'https:' + link,
-			});
-		}
+		result.push({
+			name,
+			creator,
+			total_down,
+			link: href.startsWith('http') ? href : 'https:' + href,
+		});
 	});
 
 	return result;

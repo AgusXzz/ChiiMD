@@ -19,7 +19,7 @@ let handler = async (m, { args, usedPrefix, command }) => {
 		case '+prem':
 			if (!args[0]) throw `كم يومًا؟`;
 
-			if (args[0] == 'permanen') {
+			if (['دائم', 'permanen', 'permanent'].includes(args[0])) {
 				user.premium = true;
 				user.premiumTime = null;
 				await m.reply(`✅ *تم* \n\n*الاسم:* ${user.name}\n*الحالة المميزة:* دائم\n*التاريخ:* ${new Date().toLocaleDateString()}`);

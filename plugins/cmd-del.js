@@ -5,7 +5,7 @@ let handler = async (m) => {
 	let sticker = global.db.data.sticker;
 	if (sticker[hash] && sticker[hash].locked) throw 'لا تملك صلاحية حذف أمر هذا الملصق';
 	delete sticker[hash];
-	m.reply(`Berhasil!`);
+	m.reply(`تم بنجاح!`);
 };
 
 handler.help = ['حذف_أمر'];

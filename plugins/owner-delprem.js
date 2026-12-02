@@ -1,5 +1,5 @@
 let handler = async (m, { conn, text }) => {
-	if (!text) throw 'Number?.';
+	if (!text) throw 'أدخل رقمًا أو أشر إلى مستخدم.';
 	let who;
 	if (m.isGroup) {
 		if (!m.mentionedJid) throw 'لم يتم ذكر أي مستخدم للحظر.';
@@ -13,7 +13,7 @@ let handler = async (m, { conn, text }) => {
 	if (users[who]) {
 		users[who].premium = false;
 		users[who].premiumTime = 0;
-		conn.reply(m.chat, 'Done!', m);
+		conn.reply(m.chat, 'تم!', m);
 	} else {
 		throw 'المستخدم غير موجود.';
 	}
