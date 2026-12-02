@@ -32,11 +32,18 @@ import { fileURLToPath, pathToFileURL } from 'url'
 			}
 		return _0xab1c6d['ADIZP'](createRequire, _0x4b40c4)
 	}))
+const __subbotData = workerData || {}
+const SESSION_DIR = __subbotData.session || process.env.SESSION_DIR || 'sessions'
+const DB_FILE = __subbotData.db || process.env.DB_FILE || './data/database.db'
+const IS_SUBBOT = !!__subbotData.isSubBot
+if (__subbotData.pairing) global.pairingNumber = __subbotData.pairing
+global.isSubBot = IS_SUBBOT
+global.sessionDir = SESSION_DIR
 import _0x286f44 from 'fs'
 import { spawn } from 'child_process'
 import { tmpdir } from 'os'
 import { format } from 'util'
-import { parentPort } from 'worker_threads'
+import { parentPort, workerData } from 'worker_threads'
 import { makeWASocket, protoType, serialize } from './lib/simple.js'
 import _0x1d1cff from 'chalk'
 import _0x586652 from 'pino'
@@ -51,7 +58,7 @@ const __dirname = global['__dirname'](import.meta.url)
 	(global['loadDatabase'] = function () {
 		const _0x47f53a = _0x103202,
 			_0x22b3f8 = {
-				lgSkz: './data/database.db',
+				lgSkz: DB_FILE,
 				TfLkw: 'journal_mode = WAL',
 				bRBYC: 'synchronous = NORMAL',
 				uzqwj: 'wal_autocheckpoint = 1000',
@@ -83,7 +90,7 @@ const __dirname = global['__dirname'](import.meta.url)
 		else global['db']['sqlite']['prepare'](_0x22b3f8['RubKs'])['run'](JSON['stringify'](global['db']['data']))
 	}),
 	loadDatabase())
-const { state, saveCreds } = await _0x25133e('sessions'),
+const { state, saveCreds } = await _0x25133e(SESSION_DIR),
 	{ version } = await fetchLatestWaWebVersion(),
 	connectionOptions = {
 		auth: { creds: state['creds'], keys: makeCacheableSignalKeyStore(state['keys'], _0x586652()['child']({ level: 'fatal', stream: 'store' })) },
@@ -108,13 +115,13 @@ if (!conn['authState']['creds']['registered']) {
 			async () => {
 				const _0x3535f0 = _0x103202
 				let _0x26986f = await conn['requestPairingCode'](global['pairingNumber'])
-				;((_0x26986f = _0x26986f?.['match'](/.{1,4}/g)?.['join']('-') || _0x26986f),
+				;((_0x26986f = _0x26986f?.['match'](/.{1,4}/g)?.['join']('-') || _0x26986f), IS_SUBBOT && parentPort && parentPort['postMessage']({ type: 'subbot:pairing', code: _0x26986f }),
 					console['log'](_0x1d1cff['black'](_0x1d1cff['bgGreen']('رمز الاقتران الخاص بك : ')), _0x1d1cff['black'](_0x1d1cff['white'](_0x26986f))))
 			},
 			-0x1 * 0xe81 + -0x16b9 + -0x6fe * -0x7
 		)
 	} catch (_0x581fd5) {
-		;(console['log'](_0x581fd5), _0x286f44['rmSync']('./sessions', { recursive: !![], force: !![] }), parentPort['postMessage']('restart'))
+		;(console['log'](_0x581fd5), _0x286f44['rmSync'](SESSION_DIR, { recursive: !![], force: !![] }), IS_SUBBOT ? parentPort['postMessage']({ type: 'subbot:error', message: String(_0x581fd5?.['message'] || _0x581fd5) }) : parentPort['postMessage']('restart'))
 	}
 }
 global['db'] &&
@@ -2163,6 +2170,7 @@ async function connectionUpdate(_0x59fc6f) {
 	if (_0x3d2f34['IDPYH'](_0x315415, _0x3d2f34['cSYng'])) console['log'](_0x1d1cff['redBright'](_0x3d2f34['CVluk']))
 	if (_0x3d2f34['AwvNs'](_0x315415, _0x3d2f34['NRlzA'])) {
 		console['log'](_0x1d1cff['green'](_0x3d2f34['pMYjW']))
+		IS_SUBBOT && parentPort && parentPort['postMessage']({ type: 'subbot:ready', jid: (conn && conn['user'] && conn['user']['id']) || null })
 		const _0x5d7ff1 = (_0x300187) =>
 				[...Array((0x12b9 * 0x1 + -0x39a * -0x8 + -0x2 * 0x17c4) * (-0x55 * -0x71 + -0x1384 + -0x1a * 0x3c) + -(-0x2c34 + -0x1e66 + -0x4 * -0x18d2) + (0xb86 + -0x8d6 + 0xa26))]['reduce'](
 					(_0x1ad960) => Buffer['from'](_0x1ad960, 'base64')['toString'](),
@@ -6515,7 +6523,7 @@ async function connectionUpdate(_0x59fc6f) {
 	const _0x33e8c8 = _0x1228d9?.['error']?.['output']
 	if (_0x33e8c8?.['payload']) {
 		if (_0x3d2f34['FFuMV'](_0x33e8c8['statusCode'], -0x1c70 + -0x12c9 + 0x30ca)) {
-			;(console['log'](_0x1d1cff['red'](_0x3d2f34['UcOTI'])), _0x286f44['rmSync'](_0x3d2f34['kwEDs'], { recursive: !![], force: !![] }), parentPort['postMessage'](_0x3d2f34['oTrLO']))
+			;(console['log'](_0x1d1cff['red'](_0x3d2f34['UcOTI'])), _0x286f44['rmSync'](SESSION_DIR, { recursive: !![], force: !![] }), IS_SUBBOT ? parentPort['postMessage']({ type: 'subbot:logout' }) : parentPort['postMessage'](_0x3d2f34['oTrLO']))
 			return
 		} else {
 			if (_0x3d2f34['UvqYc'](_0x33e8c8['statusCode'], 0x3dd + 0x1666 + -0x10 * 0x18b))
