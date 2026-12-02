@@ -3,19 +3,12 @@ import * as cheerio from 'cheerio';
 const mediaRegex = /https?:\/\/(www\.)?mediafire\.com\/(file|folder)\/(\w+)/;
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {
-	if (!text) throw `Contoh:\n${usedPrefix}${command} https://www.mediafire.com/file/941xczxhn27qbby/GBWA_V12.25FF-By.SamMods-.apk/file`;
-	if (!mediaRegex.test(text)) throw 'Link tidak valid! Pastikan link Mediafire benar.';
+	if (!text) throw `مثال:\n${usedPrefix}${command} https://www.mediafire.com/file/941xczxhn27qbby/GBWA_V12.25FF-By.SamMods-.apk/file`;
+	if (!mediaRegex.test(text)) throw 'الرابط غير صالح! تأكد من أن رابط Mediafire صحيح.';
 
 	try {
 		let res = await mediafire(text);
-		let caption = `
-*💌 Nama:* ${res.filename}
-*📊 Size:* ${res.sizeReadable}
-*🗂️ FileType :* ${res.filetype}
-*📦 MimeType:* ${res.mimetype}
-*🔐 Privasi:* ${res.privacy}
-*👤 Owner:* ${res.owner_name}
-`.trim();
+		let caption = `\n*💌 الاسم:* ${res.filename}\n*📊 الحجم:* ${res.sizeReadable}\n*🗂️ نوع الملف :* ${res.filetype}\n*📦 نوع MIME:* ${res.mimetype}\n*🔐 الخصوصية:* ${res.privacy}\n*👤 المالك:* ${res.owner_name}\n`.trim();
 
 		await m.reply(caption);
 		await conn.sendMessage(
@@ -29,20 +22,20 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 		);
 	} catch (e) {
 		console.error(e);
-		m.reply('Gagal mengambil file dari Mediafire.');
+		m.reply('فشل جلب الملف من Mediafire.');
 	}
 };
 
-handler.help = ['mediafire'];
-handler.tags = ['downloader'];
-handler.command = /^(mediafire|mf)$/i;
+handler.help = ['ميديافاير']
+handler.tags = ['تحميل']
+handler.command = /^(ميديافاير|mediafire|mf)$/i
 handler.limit = true;
 
 export default handler;
 
 async function mediafire(url) {
 	const match = mediaRegex.exec(url);
-	if (!match) throw 'URL tidak valid!';
+	if (!match) throw 'الرابط غير صالح!';
 
 	const id = match[3];
 	const response = await fetch(url);
@@ -50,12 +43,12 @@ async function mediafire(url) {
 	const $ = cheerio.load(html);
 
 	const download = $('a#downloadButton').attr('href');
-	if (!download) throw 'Gagal mengambil link unduhan dari halaman Mediafire.';
+	if (!download) throw 'فشل جلب رابط التحميل من صفحة Mediafire.';
 
 	const infoResponse = await fetch(`https://www.mediafire.com/api/1.5/file/get_info.php?response_format=json&quick_key=${id}`);
 	const json = await infoResponse.json();
 
-	if (json.response.result !== 'Success') throw 'Gagal mengambil info file.';
+	if (json.response.result !== 'Success') throw 'فشل جلب معلومات الملف.';
 	const info = json.response.file_info;
 
 	const size = parseInt(info.size);
@@ -75,7 +68,7 @@ async function mediafire(url) {
 }
 
 function formatBytes(bytes, decimals = 2) {
-	if (bytes === 0) return '0 Bytes';
+	if (bytes === 0) return '0 بايت';
 	const k = 1024;
 	const dm = decimals < 0 ? 0 : decimals;
 	const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];

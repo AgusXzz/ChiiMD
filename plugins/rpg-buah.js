@@ -1,17 +1,17 @@
 let handler = async (m, { usedPrefix }) => {
 	let user = global.db.data.users[m.sender];
-	let ini_txt = `[ *GUDANG BUAH KAMU* ]\n\n`;
-	ini_txt += `${user.pisang} Pisang\n`;
-	ini_txt += `${user.anggur} Anggur\n`;
-	ini_txt += `${user.mangga} Mangga\n`;
-	ini_txt += `${user.jeruk} Jeruk\n`;
-	ini_txt += `${user.apel} Apel\n\n`;
-	ini_txt += `Ketik *${usedPrefix}jual* Untuk Menjual.`;
+	let ini_txt = `[ *مخزن فواكهك* ]\n\n`;
+	ini_txt += `${user.pisang} موز\n`;
+	ini_txt += `${user.anggur} عنب\n`;
+	ini_txt += `${user.mangga} مانجو\n`;
+	ini_txt += `${user.jeruk} برتقال\n`;
+	ini_txt += `${user.apel} تفاح\n\n`;
+	ini_txt += `اكتب *${usedPrefix}بيع* للبيع.`;
 	m.reply(ini_txt);
 };
 
-handler.help = ['listbuah'];
-handler.tags = ['rpg'];
-handler.command = /^((list)?(buah|fruits?))$/i;
+handler.help = ['قائمة_الفواكه']
+handler.tags = ['مغامرات']
+handler.command = /^(قائمة_الفواكه|(list)?(buah|fruits?))$/i
 
 export default handler;

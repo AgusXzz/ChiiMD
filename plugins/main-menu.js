@@ -4,19 +4,21 @@ import fs from 'fs';
 
 const handler = async (m, { conn, usedPrefix: _p, command, isOwner, args }) => {
 	const allTags = {
-		main: 'Main Menu',
-		ai: 'Ai Menu',
-		downloader: 'Downloader Menu',
-		database: 'Database Menu',
-		sticker: 'Sticker Menu',
-		tools: 'Tools Menu',
-		rpg: 'Rpg Menu',
-		fun: 'Fun Menu',
-		group: 'Group Menu',
-		xp: 'XP & Level Menu',
-		info: 'Info Menu',
-		owner: 'Owner Menu',
-	};
+                رئيسي: 'القائمة الرئيسية',
+                ذكاء: 'قائمة الذكاء الاصطناعي',
+                تحميل: 'قائمة التحميل',
+                قاعدة: 'قائمة قاعدة البيانات',
+                ملصقات: 'قائمة الملصقات',
+                أدوات: 'قائمة الأدوات',
+                مغامرات: 'قائمة المغامرات',
+                ترفيه: 'قائمة الترفيه',
+                مجموعات: 'قائمة المجموعات',
+                مستوى: 'قائمة المستوىات',
+                معلومات: 'قائمة المعلومات',
+                مالك: 'قائمة المالك',
+                ألعاب: 'قائمة الألعاب',
+                إنترنت: 'قائمة الإنترنت',
+        };
 
 	let teks = (args[0] || '').toLowerCase();
 	let tags = {};
@@ -27,26 +29,26 @@ const handler = async (m, { conn, usedPrefix: _p, command, isOwner, args }) => {
 
 	tags = teks === 'all' ? { ...allTags } : Object.fromEntries(Object.entries(allTags).filter(([k, v]) => k === teks || v.toLowerCase().includes(teks)));
 
-	if (!isOwner) delete tags.owner;
-	if (!m.isGroup) delete tags.group;
+	if (!isOwner) delete tags.مالك;
+	if (!m.isGroup) delete tags.مجموعات;
 
 	const defaultMenu = {
 		before: `
 ┌ ◦ *[ %me ]*
 ├ *${ucapan()} %name*
 │
-│ ◦ Limit : *%limit*
-│ ◦ Role : *%role*
-│ ◦ Level : *%level (%exp / %maxexp)* [%xp4levelup]
-│ ◦ %totalexp XP secara Total
+│ ◦ الرصيد : *%limit*
+│ ◦ الرتبة : *%role*
+│ ◦ المستوى : *%level (%exp / %maxexp)* [%xp4levelup]
+│ ◦ إجمالي الخبرة : %totalexp XP
 │
-│ ◦ Tanggal: *%week, %date*
-│ ◦ Uptime: *%uptime*
-│ ◦ Database: %rtotalreg dari %totalreg
+│ ◦ التاريخ: *%week، %date*
+│ ◦ مدة التشغيل: *%uptime*
+│ ◦ قاعدة البيانات: %rtotalreg من %totalreg
 │
-│ ◦ Note :
-│ ◦ *🄿* = Premium
-│ ◦ *🄻* = Limit
+│ ◦ ملاحظة :
+│ ◦ *🄿* = مميز
+│ ◦ *🄻* = رصيد
 └────
 %readmore`.trim(),
 		header: '┌ ◦ *[ %category ]*',
@@ -70,7 +72,7 @@ const handler = async (m, { conn, usedPrefix: _p, command, isOwner, args }) => {
 		Object.keys(allTags).map((tag) => {
 			rows.push({
 				title: allTags[tag] + '😜',
-				description: 'Untuk Menampilkan ' + tag,
+				description: 'لعرض ' + tag,
 				id: `${_p + command} ${tag}`,
 			});
 		});
@@ -104,7 +106,7 @@ const handler = async (m, { conn, usedPrefix: _p, command, isOwner, args }) => {
 		let totalreg = Object.keys(global.db.data.users).length;
 		let rtotalreg = Object.values(global.db.data.users).filter((user) => user.registered == true).length;
 		let d = new Date(new Date() + 3600000);
-		let locale = 'id-ID';
+		let locale = 'ar-EG';
 		let week = d.toLocaleDateString(locale, { weekday: 'long' });
 		let date = d.toLocaleDateString(locale, {
 			day: 'numeric',
@@ -120,7 +122,7 @@ const handler = async (m, { conn, usedPrefix: _p, command, isOwner, args }) => {
 			exp: exp - min,
 			maxexp: xp,
 			totalexp: exp,
-			xp4levelup: max - exp <= 0 ? `Siap untuk *${_p}levelup*` : `${max - exp} XP lagi untuk levelup`,
+			xp4levelup: max - exp <= 0 ? `جاهز لـ *${_p}ترقية*` : `متبقي ${max - exp} XP للترقية`,
 			level,
 			limit,
 			name,
@@ -143,7 +145,7 @@ const handler = async (m, { conn, usedPrefix: _p, command, isOwner, args }) => {
 					{
 						name: 'single_select',
 						buttonParamsJson: JSON.stringify({
-							title: 'List Menu',
+							title: 'قائمة الأوامر',
 							sections: [
 								{
 									rows,
@@ -154,14 +156,14 @@ const handler = async (m, { conn, usedPrefix: _p, command, isOwner, args }) => {
 					{
 						name: 'quick_reply',
 						buttonParamsJson: JSON.stringify({
-							display_text: 'Owner',
+							display_text: 'المالك',
 							id: _p + 'owner',
 						}),
 					},
 					{
 						name: 'quick_reply',
 						buttonParamsJson: JSON.stringify({
-							display_text: 'Script BOT',
+							display_text: 'سكربت البوت',
 							id: _p + 'script',
 						}),
 					},
@@ -181,12 +183,12 @@ const handler = async (m, { conn, usedPrefix: _p, command, isOwner, args }) => {
 		);
 	} catch (e) {
 		console.error(e);
-		m.reply('Terjadi kesalahan saat menampilkan menu.');
+		m.reply('حدث خطأ أثناء عرض القائمة.');
 	}
 };
 
-handler.help = ['menu'];
-handler.command = /^(menu|help|\?)$/i;
+handler.help = ['قائمة']
+handler.command = /^(قائمة|menu|help|\?)$/i
 handler.exp = 3;
 
 export default handler;
@@ -218,18 +220,18 @@ function clockString(ms) {
 
 function ucapan() {
 	const time = moment.tz('Asia/Jakarta').format('HH');
-	let res = 'Selamat dinihari';
+	let res = 'صباح الخير';
 	if (time >= 4) {
-		res = 'Selamat pagi';
+		res = 'صباح الخير';
 	}
 	if (time > 10) {
-		res = 'Selamat siang';
+		res = 'مساء الخير';
 	}
 	if (time >= 15) {
-		res = 'Selamat sore';
+		res = 'مساء الخير';
 	}
 	if (time >= 18) {
-		res = 'Selamat malam';
+		res = 'مساء الخير';
 	}
 	return res;
 }

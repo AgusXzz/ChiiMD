@@ -1,8 +1,8 @@
 let handler = async (m, { conn, text }) => {
-	if (!text) throw 'Number?.';
+	if (!text) throw 'أدخل رقمًا أو أشر إلى مستخدم.';
 	let who;
 	if (m.isGroup) {
-		if (!m.mentionedJid) throw 'No user mentioned to ban.';
+		if (!m.mentionedJid) throw 'لم يتم ذكر أي مستخدم للحظر.';
 		who = m.mentionedJid[0];
 	} else {
 		// Check if the input is a valid phone number
@@ -13,15 +13,15 @@ let handler = async (m, { conn, text }) => {
 	if (users[who]) {
 		users[who].premium = false;
 		users[who].premiumTime = 0;
-		conn.reply(m.chat, 'Done!', m);
+		conn.reply(m.chat, 'تم!', m);
 	} else {
-		throw 'User not found.';
+		throw 'المستخدم غير موجود.';
 	}
 };
 
-handler.help = ['delprem'];
-handler.tags = ['owner'];
-handler.command = /^delprem(user)?$/i;
+handler.help = ['حذف_مميز']
+handler.tags = ['مالك']
+handler.command = /^(حذف_مميز|delprem(user)?)$/i
 handler.owner = true;
 
 export default handler;

@@ -1,9 +1,9 @@
 let handler = async (m) => {
 	const dapat = Math.floor(Math.random() * 5000);
 	const who = m.mentionedJid[0];
-	if (!who) throw 'Tag salah satu lah, yang kamu ingin berdagang bareng';
+	if (!who) throw 'أشر إلى من تريد التجارة معه';
 
-	if (!global.db.data.users[who]) return m.reply('Pengguna tidak ada didalam data base');
+	if (!global.db.data.users[who]) return m.reply('المستخدم غير موجود في قاعدة البيانات');
 
 	const user = global.db.data.users[m.sender];
 	const partner = global.db.data.users[who];
@@ -12,10 +12,10 @@ let handler = async (m) => {
 	const _timers = now - user.lastdagang;
 	const timers = clockString(28800000 - _timers);
 
-	if (now - user.lastdagang < 28800000) return m.reply(`Anda sudah berdagang, tunggu ${timers} lagi.`);
+	if (now - user.lastdagang < 28800000) return m.reply(`لقد تاجرت بالفعل، انتظر ${timers} أخرى.`);
 
-	if (partner.money < 5000) throw 'Target tidak memiliki modal, minimal 5000';
-	if (user.money < 5000) throw 'Kamu tidak memiliki modal, minimal 5000';
+	if (partner.money < 5000) throw 'الطرف الآخر لا يملك رأس مال، الحد الأدنى 5000';
+	if (user.money < 5000) throw 'أنت لا تملك رأس مال، الحد الأدنى 5000';
 
 	partner.money -= dapat;
 	user.money -= dapat;
@@ -23,11 +23,7 @@ let handler = async (m) => {
 	user.lastdagang = now;
 
 	m.reply(
-		`
-Mohon tunggu kak..
-Kamu dan @${who.split('@')[0]} sedang berdagang...
-Kedua pihak meletakkan modal: -${dapat}
-        `.trim()
+		`\nيرجى الانتظار..\nأنت و@${who.split('@')[0]} تتاجران الآن...\nوضع الطرفان رأس المال: -${dapat}\n        `.trim()
 	);
 
 	setTimeout(() => {
@@ -35,11 +31,7 @@ Kedua pihak meletakkan modal: -${dapat}
 		partner.money += 15000;
 
 		m.reply(
-			`
-Selamat! Hasil dagang pertama telah keluar.
-
-Kamu mendapat +15000 (Total: ${user.money})
-@${who.split('@')[0]} mendapat +15000 (Total: ${partner.money})`
+			`\nتهانينا! ظهرت نتيجة التجارة الأولى.\n\nحصلت على +15000 (الإجمالي: ${user.money})\n@${who.split('@')[0]} حصل على +15000 (الإجمالي: ${partner.money})`
 		);
 	}, 3600000);
 
@@ -48,18 +40,14 @@ Kamu mendapat +15000 (Total: ${user.money})
 		partner.money += 15000;
 
 		m.reply(
-			`
-Selamat! Hasil dagang kedua telah keluar.
-
-Kamu mendapat +15000 (Total: ${user.money})
-@${who.split('@')[0]} mendapat +15000 (Total: ${partner.money})`
+			`\nتهانينا! ظهرت نتيجة التجارة الثانية.\n\nحصلت على +15000 (الإجمالي: ${user.money})\n@${who.split('@')[0]} حصل على +15000 (الإجمالي: ${partner.money})`
 		);
 	}, 7200000);
 };
 
-handler.help = ['berdagang'];
-handler.tags = ['rpg'];
-handler.command = /^berdagang$/i;
+handler.help = ['تجارة']
+handler.tags = ['مغامرات']
+handler.command = /^(تجارة|berdagang)$/i
 handler.register = true;
 handler.group = true;
 

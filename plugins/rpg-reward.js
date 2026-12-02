@@ -22,7 +22,7 @@ const rewardConfig = {
 };
 
 let handler = async (m, { command, isPrems }) => {
-	const type = /harian|claim/i.test(command) ? 'harian' : /mingguan|weekly/i.test(command) ? 'mingguan' : /monthly|bulanan/i.test(command) ? 'bulanan' : null;
+	const type = /استلام_يومي|harian|claim/i.test(command) ? 'harian' : /استلام_أسبوعي|mingguan|weekly/i.test(command) ? 'mingguan' : /استلام_شهري|monthly|bulanan/i.test(command) ? 'bulanan' : null;
 
 	if (!type) return;
 
@@ -33,7 +33,7 @@ let handler = async (m, { command, isPrems }) => {
 	const remaining = user[cfg.lastKey] + cfg.cooldown - now;
 
 	if (remaining > 0) {
-		return m.reply(`⏳ Kamu sudah klaim *${type}*.\n` + `Tunggu *${formatTime(remaining)}* lagi.`);
+		return m.reply(`⏳ لقد استلمت *${type}* بالفعل.\n` + `انتظر *${formatTime(remaining)}* أخرى.`);
 	}
 
 	const reward = isPrems ? cfg.prem : cfg.free;
@@ -44,12 +44,12 @@ let handler = async (m, { command, isPrems }) => {
 
 	user[cfg.lastKey] = now;
 
-	m.reply(`🎁 *Hadiah ${type.charAt(0).toUpperCase() + type.slice(1)}*\n` + `\n+ ${reward.exp} Exp` + `\n+ ${reward.money} Money` + `\n+ ${reward.limit} Limit`);
+	m.reply(`🎁 *مكافأة ${type.charAt(0).toUpperCase() + type.slice(1)}*\n` + `\n+ ${reward.exp} خبرة` + `\n+ ${reward.money} مال` + `\n+ ${reward.limit} رصيد`);
 };
 
-handler.help = ['harian', 'mingguan', 'bulanan'];
-handler.tags = ['rpg'];
-handler.command = /^(harian|claim|mingguan|weekly|monthly|bulanan)$/i;
+handler.help = ['إستلام_يومي', 'إستلام_أسبوعي', 'إستلام_شهري']
+handler.tags = ['مغامرات']
+handler.command = /^(إستلام_يومي|إستلام_أسبوعي|إستلام_شهري|harian|claim|mingguan|weekly|monthly|bulanan)$/i
 
 export default handler;
 
@@ -58,5 +58,5 @@ function formatTime(ms) {
 	let m = Math.floor((ms % 3600000) / 60000);
 	let s = Math.floor((ms % 60000) / 1000);
 
-	return `${h} Jam ${m} Menit ${s} Detik`;
+	return `${h} ساعة ${m} دقيقة ${s} ثانية`;
 }

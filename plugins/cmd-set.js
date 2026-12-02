@@ -1,10 +1,10 @@
 let handler = async (m, { text, usedPrefix, command }) => {
-	if (!m.quoted) throw `Balas stiker dengan perintah *${usedPrefix + command}*`;
-	if (!m.quoted.fileSha256) throw 'SHA256 Hash Missing';
-	if (!text) throw `Penggunaan:\n${usedPrefix + command} <teks>\n\nContoh:\n${usedPrefix + command} tes`;
+	if (!m.quoted) throw `ردّ على الملصق بالأمر *${usedPrefix + command}*`;
+	if (!m.quoted.fileSha256) throw 'بصمة SHA256 مفقودة';
+	if (!text) throw `الاستخدام:\n${usedPrefix + command} <النص>\n\nمثال:\n${usedPrefix + command} تجربة`;
 	let sticker = db.data.sticker;
 	let hash = m.quoted.fileSha256;
-	if (sticker[hash] && sticker[hash].locked) throw 'Kamu tidak memiliki izin untuk mengubah perintah stiker ini';
+	if (sticker[hash] && sticker[hash].locked) throw 'لا تملك صلاحية تعديل أمر هذا الملصق';
 	sticker[hash] = {
 		text,
 		mentionedJid: m.mentionedJid,
@@ -12,11 +12,11 @@ let handler = async (m, { text, usedPrefix, command }) => {
 		at: Date.now(),
 		locked: false,
 	};
-	m.reply(`Success!`);
+	m.reply(`تم بنجاح!`);
 };
 
-handler.help = ['setcmd <teks>'];
-handler.tags = ['database'];
-handler.command = ['setcmd'];
+handler.help = ['تعيين_أمر <النص>'];
+handler.tags = ['قاعدة'];
+handler.command = ['تعيين_أمر','setcmd'];
 
 export default handler;

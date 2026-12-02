@@ -4,3 +4,5 @@ sessions
 *.zip
 database.json
 push.sh
+subbots
+data

@@ -1,17 +1,17 @@
 import * as cheerio from 'cheerio';
 
 let handler = async (m, { conn, text }) => {
-	if (!text) throw 'Input Query / Sfile Url!';
+	if (!text) throw 'أدخل استعلام البحث أو رابط Sfile!';
 
 	if (/https:\/\/sfile\.co\//i.test(text)) {
 		let res = await sfile.download(text, true);
-		if (!res) throw 'Tidak Dapat Mengunduh File';
+		if (!res) throw 'لا يمكن تحميل الملف';
 
 		await m.reply(
 			Object.entries(res.metadata)
 				.map(([k, v]) => `*• ${k.capitalize()}:* ${v}`)
 				.join('\n')
-				.replaceAll('_', ' ') + '\n\n_Sending file..._'
+				.replaceAll('_', ' ') + '\n\n_جارٍ إرسال الملف..._'
 		);
 
 		await conn.sendMessage(
@@ -26,20 +26,20 @@ let handler = async (m, { conn, text }) => {
 	} else {
 		let [query, page] = text.split('|');
 		let res = await sfile.search(query, page);
-		if (!res.length) throw `Query "${query}" not found`;
+		if (!res.length) throw `لم يتم العثور على "${query}"`;
 
 		m.reply(
 			res
-				.map((v) => `*Title:* ${v.title}\n*Size:* ${v.size}\n*Link:* ${v.link}\n*Upload at:* ${v.upload_at}`)
+				.map((v) => `*العنوان:* ${v.title}\n*الحجم:* ${v.size}\n*الرابط:* ${v.link}\n*تاريخ الرفع:* ${v.upload_at}`)
 				.join('\n\n')
 				.trim()
 		);
 	}
 };
 
-handler.help = ['sfile'];
-handler.tags = ['downloader'];
-handler.command = /^sfile$/i;
+handler.help = ['إس_فايل']
+handler.tags = ['تحميل']
+handler.command = /^(إس_فايل|sfile)$/i
 handler.limit = true;
 
 export default handler;
@@ -113,7 +113,7 @@ const sfile = {
 				headers: h,
 			});
 
-			if (!init.ok) throw new Error(`Init request gagal (${init.status})`);
+			if (!init.ok) throw new Error(`فشل طلب التهيئة (${init.status})`);
 
 			const htmlInit = await init.text();
 
@@ -124,7 +124,7 @@ const sfile = {
 			const meta = sfile.extractMetadata($);
 
 			const dl = $('#download').attr('data-dw-url');
-			if (!dl) throw new Error('Download URL gak ketemu');
+			if (!dl) throw new Error('لم يتم العثور على رابط التحميل');
 
 			h.Referer = dl;
 
@@ -132,7 +132,7 @@ const sfile = {
 				headers: h,
 			});
 
-			if (!proc.ok) throw new Error(`Process request gagal (${proc.status})`);
+			if (!proc.ok) throw new Error(`فشل طلب المعالجة (${proc.status})`);
 
 			const htmlProc = await proc.text();
 			$ = cheerio.load(htmlProc);
@@ -145,7 +145,7 @@ const sfile = {
 			const re = /https:\\\/\\\/download\d+\.sfile\.co\\\/downloadfile\\\/\d+\\\/\d+\\\/[a-z0-9]+\\\/[^\s'"]+\.[a-z0-9]+(\?[^"']+)?/gi;
 			const mt = scr.match(re);
 
-			if (!mt?.length) throw new Error('Link download final gak ketemu di script');
+			if (!mt?.length) throw new Error('لم يتم العثور على رابط التحميل النهائي في السكربت');
 
 			const fin = mt[0].replace(/\\\//g, '/');
 
@@ -154,7 +154,7 @@ const sfile = {
 			if (resultBuffer) {
 				const fileRes = await fetch(fin, { headers: h });
 
-				if (!fileRes.ok) throw new Error(`File download gagal (${fileRes.status})`);
+				if (!fileRes.ok) throw new Error(`فشل تحميل الملف (${fileRes.status})`);
 
 				const arrayBuffer = await fileRes.arrayBuffer();
 				download = Buffer.from(arrayBuffer);

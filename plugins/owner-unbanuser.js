@@ -1,15 +1,15 @@
 let handler = async (m, { text }) => {
-	if (!text) throw 'Who wants to be banned?';
+	if (!text) throw 'من تريد حظره؟';
 	let who;
 	if (m.isGroup) who = m.mentionedJid[0];
 	else who = m.chat;
-	if (!who) throw 'Tag??';
+	if (!who) throw 'أشر إلى مستخدم!';
 	global.db.data.users[who].banned = false;
-	m.reply('Success!');
+	m.reply('تم بنجاح!');
 };
-handler.help = ['unban'];
-handler.tags = ['owner'];
-handler.command = /^unban(user)?$/i;
+handler.help = ['فك_حظر']
+handler.tags = ['مالك']
+handler.command = /^(فك_حظر|unban(user)?)$/i
 handler.owner = true;
 
 export default handler;

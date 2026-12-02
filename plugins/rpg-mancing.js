@@ -7,11 +7,11 @@ let handler = async (m, { conn, usedPrefix }) => {
 		let cooldown = 240000;
 		let diff = now - user.lastfishing;
 		let timers = clockString(cooldown - diff);
-		if (user.fishingrod <= 0) return m.reply(`*Kamu Tidak Punya Kail Pancingan Dan Umpan 100*`);
+		if (user.fishingrod <= 0) return m.reply(`*ليس لديك صنارة صيد وطعم 100*`);
 
-		if (user.stamina < 20) return m.reply(`Stamina Kamu Tidak Cukup\nHarap Isi Stamina Kamu Dengan *${usedPrefix}eat*`);
+		if (user.stamina < 20) return m.reply(`طاقتك غير كافية\nيرجى تعبئتها باستخدام *${usedPrefix}أكل*`);
 
-		if (diff < cooldown) return m.reply(`Kamu Masih Kelelahan\nHarap Tunggu *${timers}* Lagi`);
+		if (diff < cooldown) return m.reply(`ما زلت متعبًا\nيرجى الانتظار *${timers}* أخرى`);
 
 		let nila = Math.floor(Math.random() * 10);
 		let bawal = Math.floor(Math.random() * 10);
@@ -21,26 +21,12 @@ let handler = async (m, { conn, usedPrefix }) => {
 		let paus = Math.floor(Math.random() * 2);
 		let kepiting = Math.floor(Math.random() * 27);
 
-		setTimeout(() => conn.reply(m.chat, `${pemancing} Sedang Memancing...`, m), 0);
-		setTimeout(() => conn.reply(m.chat, `${pemancing} Menunggu..`, m), 8000);
-		setTimeout(() => conn.reply(m.chat, `${pemancing} Sepertinya Dapat Sesuatu..`, m), 28000);
+		setTimeout(() => conn.reply(m.chat, `${pemancing} يصطاد الآن...`, m), 0);
+		setTimeout(() => conn.reply(m.chat, `${pemancing} ينتظر..`, m), 8000);
+		setTimeout(() => conn.reply(m.chat, `${pemancing} يبدو أنه أمسك بشيء..`, m), 28000);
 
 		setTimeout(() => {
-			let mcng = `
-*Hasil Mancing ${pemancing}!*
-
-Nila : ${nila}
-Bawal : ${bawal}
-Lele : ${lele}
-Ikan : ${ikan}
-Udang : ${udang}
-Paus : ${paus}
-Kepiting : ${kepiting}
-
-Kamu Bisa Memasak Ini, Dan Memakannya
-_Contoh:_
-${usedPrefix}cook
-`.trim();
+			let mcng = `\n*نتيجة صيد ${pemancing}!*\n\nنيل : ${nila}\nباوال : ${bawal}\nسلور : ${lele}\nسمك : ${ikan}\nجمبري : ${udang}\nحوت : ${paus}\nكابوريا : ${kepiting}\n\nيمكنك طبخها وأكلها\n_مثال:_\n${usedPrefix}طبخ\n`.trim();
 
 			conn.reply(m.chat, mcng);
 		}, 38000);
@@ -60,9 +46,9 @@ ${usedPrefix}cook
 	}
 };
 
-handler.help = ['mancing'];
-handler.tags = ['rpg'];
-handler.command = /^(fishing|mancing)$/i;
+handler.help = ['صيد_سمك']
+handler.tags = ['مغامرات']
+handler.command = /^(صيد_سمك|fishing|mancing)$/i
 
 export default handler;
 
@@ -71,5 +57,5 @@ function clockString(ms) {
 	let h = isNaN(ms) ? '--' : Math.floor(ms / 3600000) % 24;
 	let m = isNaN(ms) ? '--' : Math.floor(ms / 60000) % 60;
 	let s = isNaN(ms) ? '--' : Math.floor(ms / 1000) % 60;
-	return ['\n' + d, ' *Hari*\n ', h, ' *Jam*\n ', m, ' *Menit*\n ', s, ' *Detik* '].map((v) => v.toString().padStart(2, 0)).join('');
+	return ['\n' + d, ' *يوم*\n ', h, ' *ساعة*\n ', m, ' *دقيقة*\n ', s, ' *ثانية* '].map((v) => v.toString().padStart(2, 0)).join('');
 }

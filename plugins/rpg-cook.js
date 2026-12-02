@@ -2,27 +2,14 @@ let handler = async (m, { conn, args }) => {
 	try {
 		let user = global.db.data.users[m.sender];
 		let type = (args[0] || '').toLowerCase();
+	const arMap = { 'دجاج_مقلي': 'ayamgoreng', 'دجاج_مشوي': 'ayambakar', 'دجاج_بالحليب': 'oporayam', 'دجاج_بالكاري': 'gulaiayam', 'ستيك': 'steak', 'رندانغ': 'rendang', 'لحم_مشوي': 'babipanggang', 'سمك_مشوي': 'ikanbakar', 'سلور_مشوي': 'lelebakar', 'نيل_مشوي': 'nilabakar', 'باوال_مشوي': 'bawalbakar', 'جمبري_مشوي': 'udangbakar', 'حوت_مشوي': 'pausbakar', 'كابوريا_مشوية': 'kepitingbakar' };
+	const typeAr = type;
+	type = arMap[type] || type;
+	const bahanAr = { ayam: 'دجاج', sapi: 'لحم بقر', babi: 'لحم', ikan: 'سمك', lele: 'سلور', nila: 'نيل', bawal: 'باوال', udang: 'جمبري', paus: 'حوت', kepiting: 'كابوريا', coal: 'فحم' };
+	const arName = Object.fromEntries(Object.entries(arMap).map(([a, l]) => [l, a]));
 		let count = args[1] ? Math.min(5, Math.max(1, parseInt(args[1]))) : 1;
 
-		const menu = `
-▧ Ayambakar → 2 Ayam + 1 Coal
-▧ Ayamgoreng → 2 Ayam + 1 Coal
-▧ Oporayam → 2 Ayam + 1 Coal
-▧ Gulaiayam → 2 Ayam + 1 Coal
-
-▧ Steak → 2 Sapi + 1 Coal
-▧ Rendang → 2 Sapi + 1 Coal
-
-▧ Babipanggang → 2 Babi + 1 Coal
-
-▧ Ikanbakar → 2 Ikan + 1 Coal
-▧ Lelebakar → 2 Lele + 1 Coal
-▧ Nilabakar → 2 Nila + 1 Coal
-▧ Bawalbakar → 2 Bawal + 1 Coal
-▧ Udangbakar → 2 Udang + 1 Coal
-▧ Pausbakar → 2 Paus + 1 Coal
-▧ Kepitingbakar → 2 Kepiting + 1 Coal
-        `;
+		const menu = `\n▧ دجاج_مشوي ← 2 دجاج + 1 فحم\n▧ دجاج_مقلي ← 2 دجاج + 1 فحم\n▧ دجاج_بالحليب ← 2 دجاج + 1 فحم\n▧ دجاج_بالكاري ← 2 دجاج + 1 فحم\n\n▧ ستيك ← 2 لحم بقر + 1 فحم\n▧ رندانغ ← 2 لحم بقر + 1 فحم\n\n▧ لحم_مشوي ← 2 لحم + 1 فحم\n\n▧ سمك_مشوي ← 2 سمك + 1 فحم\n▧ سلور_مشوي ← 2 سلور + 1 فحم\n▧ نيل_مشوي ← 2 نيل + 1 فحم\n▧ باوال_مشوي ← 2 باوال + 1 فحم\n▧ جمبري_مشوي ← 2 جمبري + 1 فحم\n▧ حوت_مشوي ← 2 حوت + 1 فحم\n▧ كابوريا_مشوية ← 2 كابوريا + 1 فحم\n        `;
 
 		let bahan, result;
 
@@ -85,23 +72,23 @@ let handler = async (m, { conn, args }) => {
 				return conn.reply(m.chat, menu, m);
 		}
 
-		if (user[bahan] < count * 2 || user.coal < count) return m.reply(`❗ Bahan tidak cukup\nButuh: *${2 * count} ${bahan}* dan *${count} coal*`);
+		if (user[bahan] < count * 2 || user.coal < count) return m.reply(`❗ المكونات غير كافية\nتحتاج: *${2 * count} ${bahanAr[bahan] || bahan}* و *${count} فحم*`);
 
 		user[bahan] -= count * 2;
 		user.coal -= count;
 
 		user[result] += count;
 
-		m.reply(m.chat, `✅ Berhasil memasak *${count} ${type}* 🍽️`, m);
+		m.reply(m.chat, `✅ نجحت في طبخ *${count} ${arName[type] || typeAr}* 🍽️`, m);
 	} catch (e) {
 		console.log(e);
 		m.reply('Error');
 	}
 };
 
-handler.help = ['masak <makanan> <jumlah>'];
-handler.tags = ['rpg'];
-handler.command = /^(masak|cook)$/i;
+handler.help = ['طبخ <الطعام> <العدد>']
+handler.tags = ['مغامرات']
+handler.command = /^(طبخ|masak|cook)$/i
 handler.group = true;
 
 export default handler;

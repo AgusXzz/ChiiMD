@@ -1,7 +1,7 @@
 {
   "name": "chiibot",
   "version": "2.0.0",
-  "description": "Lightweight WhatsApp Multi-Device bot built with Baileys.",
+  "description": "بوت واتساب خفيف متعدد الأجهزة مبني على Baileys.",
   "main": "index.js",
   "type": "module",
   "config": {

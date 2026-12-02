@@ -10,29 +10,14 @@ let handler = async (m) => {
 	const usedMem = totalMem - freeMem;
 	const memPercent = ((usedMem / totalMem) * 100).toFixed(1);
 
-	let cap = `\`Server Information\`
-* Running On : ${process.env.USER === 'root' ? 'VPS' : 'HOSTING ( PANEL )'}
-* Home Dir : ${os.homedir()}
-* Tmp Dir : ${os.tmpdir()} *( ${fs.readdirSync(os.tmpdir()).length} Files )*
-* Hostname : ${os.hostname()}
-* Node Version : ${process.version}
-* Cwd : ${process.cwd()}
-
-\`Management Server\`
-* Bot Speed : ${Date.now() - start} ms
-* Uptime Bot : ${toTime(process.uptime() * 1000)}
-* Uptime Server : ${toTime(os.uptime() * 1000)}
-* Memory : ${formatSize(usedMem)} / ${formatSize(totalMem)} (${memPercent}%)
-* CPU : ${os.cpus()[0].model}
-* Release : ${os.release()}
-* Type : ${os.type()}`;
+	let cap = `\`معلومات الخادم\`\n* يعمل على : ${process.env.USER === 'root' ? 'VPS' : 'استضافة (لوحة)'}\n* مجلد المنزل : ${os.homedir()}\n* المجلد المؤقت : ${os.tmpdir()} *( ${fs.readdirSync(os.tmpdir()).length} ملف )*\n* اسم المضيف : ${os.hostname()}\n* إصدار Node : ${process.version}\n* مجلد العمل : ${process.cwd()}\n\n\`إدارة الخادم\`\n* سرعة البوت : ${Date.now() - start} مللي ثانية\n* مدة تشغيل البوت : ${toTime(process.uptime() * 1000)}\n* مدة تشغيل الخادم : ${toTime(os.uptime() * 1000)}\n* الذاكرة : ${formatSize(usedMem)} / ${formatSize(totalMem)} (${memPercent}%)\n* المعالج : ${os.cpus()[0].model}\n* الإصدار : ${os.release()}\n* النوع : ${os.type()}`;
 
 	m.reply(cap);
 };
 
-handler.help = ['ping'];
-handler.tags = ['info'];
-handler.command = ['ping', 'speed', 'os'];
+handler.help = ['سرعة']
+handler.tags = ['معلومات']
+handler.command = ['سرعة', 'ping', 'speed', 'os']
 
 export default handler;
 
@@ -42,7 +27,7 @@ function toTime(ms) {
 	let m = Math.floor((ms % 3600000) / 60000);
 	let s = Math.floor((ms % 60000) / 1000);
 
-	return (d ? `${d}d ` : '') + (h ? `${h}h ` : '') + (m ? `${m}m ` : '') + (s ? `${s}s` : '');
+	return (d ? `${d}ي ` : '') + (h ? `${h}س ` : '') + (m ? `${m}د ` : '') + (s ? `${s}s` : '');
 }
 
 function formatSize(size) {

@@ -1,16 +1,16 @@
 import { parentPort } from 'worker_threads';
 
 let handler = async (m, { conn }) => {
-	if (!parentPort) throw 'Dont: node main.js\nDo: node index.js';
+	if (!parentPort) throw 'لا تفعل: node main.js\nافعل: node index.js';
 	if (global.conn.user.jid == conn.user.jid) {
-		await m.reply('```R E S T A R T . . .```');
+		await m.reply('```إ ع ا د ة   ا ل ت ش غ ي ل . . .```');
 		parentPort.postMessage('restart');
 	} else throw '_eeeeeiiittsssss..._';
 };
 
-handler.help = ['restart'];
-handler.tags = ['owner'];
-handler.command = /^(res(tart)?)$/i;
+handler.help = ['إعادة_تشغيل']
+handler.tags = ['مالك']
+handler.command = /^(إعادة_تشغيل|res(tart)?)$/i
 handler.owner = true;
 
 export default handler;

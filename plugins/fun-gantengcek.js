@@ -1,34 +1,34 @@
 let handler = async (m, { conn }) => {
-	conn.reply(m.chat, pickRandom(ganteng), m);
+        conn.reply(m.chat, pickRandom(ganteng), m);
 };
 
-handler.help = ['gantengcek'];
-handler.tags = ['fun'];
-handler.command = /^(cekganteng|gantengcek)$/i;
+handler.help = ['جمالي'];
+handler.tags = ['ترفيه'];
+handler.command = /^(جمالي|فحص_الجمال)$/i;
 
 export default handler;
 
 function pickRandom(list) {
-	return list[Math.floor(Math.random() * list.length)];
+        return list[Math.floor(Math.random() * list.length)];
 }
 
 const ganteng = [
-	'Ganteng Level : 1%\n\nAmbatukam... sabar ya bro, jangan ngaca pas siang bolong.',
-	'Ganteng Level : 3%\n\nCermin aja nangis liat muka lo 😭',
-	'Ganteng Level : 5%\n\nMuka lo kayak wifi publik, semua bisa dapet tapi ga ada yang mau nyambung.',
-	'Ganteng Level : 10%\n\nKatanya ganteng, pas diliat malah ngelag.',
-	'Ganteng Level : 15%\n\nKalau lo jadi karakter game, pasti masuk kategori "boss terjelek".',
-	'Ganteng Level : 22%\n\nMuka lo ada efek blur bawaan.',
-	'Ganteng Level : 30%\n\nLumayan... buat nakutin maling.',
-	'Ganteng Level : 38%\n\nDari jauh keren, dari deket ngagetin.',
-	'Ganteng Level : 45%\n\nGanteng tipis-tipis, kayak sinyal di gunung.',
-	'Ganteng Level : 52%\n\nSetengah ganteng, setengah ambatukam.',
-	'Ganteng Level : 60%\n\nBisa lah kalau gelap dikit dan pake filter.',
-	'Ganteng Level : 70%\n\nCewek suka… tapi cuma sebagai teman 😔',
-	'Ganteng Level : 77%\n\nKalau pake helm full-face, 10/10',
-	'Ganteng Level : 83%\n\nAbang-abangan imo 100+ star bikin adek-adek auto naksir.',
-	'Ganteng Level : 89%\n\nBikin cewek lupa password IG-nya.',
-	'Ganteng Level : 94%\n\nAuto jadi fyp cewek-cewek TikTok.',
-	'Ganteng Level : 97%\n\nKalo nongol, cermin nyalamin dulu.',
-	'Ganteng Level : 100%\n\nLU EMANG COWOK TERGANTENG SEALAM SEMESTA!! 😎🔥',
+        'مستوى الجمال : 1%\n\nيا حرام... اصبر يا صاحبي، ولا تبص في المراية في عز الشمس.',
+        'مستوى الجمال : 3%\n\nالمراية نفسها بتعيط لما تشوف وشك 😭',
+        'مستوى الجمال : 5%\n\nوشك زي واي فاي عام، الكل يقدر يدخل بس محدش عايز يتوصل.',
+        'مستوى الجمال : 10%\n\nبيقولوا عليك وسيم، ولما حد يبص بيهنج.',
+        'مستوى الجمال : 15%\n\nلو كنت شخصية في لعبة، هتكون في فئة "أبشع زعيم".',
+        'مستوى الجمال : 22%\n\nوشك فيه فلتر بلور مدمج.',
+        'مستوى الجمال : 30%\n\nمش وحش... ينفع تخوّف الحرامي.',
+        'مستوى الجمال : 38%\n\nمن بعيد تحفة، ومن قريب تفزع.',
+        'مستوى الجمال : 45%\n\nوسيم شوية، زي إشارة الشبكة في الجبل.',
+        'مستوى الجمال : 52%\n\nنص وسيم ونص يا حرام.',
+        'مستوى الجمال : 60%\n\nينفع لو الدنيا ضلمة شوية ولبست فلتر.',
+        'مستوى الجمال : 70%\n\nالبنات بيحبوك… بس كصاحب 😔',
+        'مستوى الجمال : 77%\n\nلو لبست خوذة كاملة، 10/10',
+        'مستوى الجمال : 83%\n\nكبير في نظر العيال، بيكسروا عليك.',
+        'مستوى الجمال : 89%\n\nبتخلي البنات تنسى باسورد الإنستجرام.',
+        'مستوى الجمال : 94%\n\nبتطلع في الفيديو المميز عند بنات التيك توك.',
+        'مستوى الجمال : 97%\n\nلما تظهر، المراية بتسلم عليك الأول.',
+        'مستوى الجمال : 100%\n\nأنت أجمل شاب في الكون كله!! 😎🔥',
 ];

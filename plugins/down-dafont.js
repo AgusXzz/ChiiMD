@@ -7,58 +7,45 @@ let handler = async (m, { conn, args }) => {
 	let cmd = args[0]?.toLowerCase();
 
 	if (!cmd)
-		throw `*Gunakan Salah Satu Command Ini*
-
-1 *.dafont search [nama_font]*
-   Untuk mencari font berdasarkan nama.
-
-2 *.dafont dl [link_download]*
-   Untuk mengunduh font dari link hasil pencarian.
-
-*Example :*
-.dafont search fancy
-.dafont dl https://dl.dafont.com/dl/?f=fancy_nancy_2`;
+		throw `*استخدم أحد هذه الأوامر*\n\n1 *.دافونت بحث [اسم_الخط]*\n   للبحث عن خط بالاسم.\n\n2 *.دافونت تحميل [رابط_التحميل]*\n   لتحميل الخط من رابط نتيجة البحث.\n\n*مثال :*\n.دافونت بحث fancy\n.دافونت تحميل https://dl.dafont.com/dl/?f=fancy_nancy_2`;
 
 	switch (cmd) {
+		case 'بحث':
 		case 'search':
-			if (!args[1]) throw 'Mau Cari Apa Di Dafont?';
+			if (!args[1]) throw 'ماذا تريد أن تبحث عنه في Dafont؟';
 			const query = args[1];
 			try {
-				m.reply('🔍 Searching fonts...');
+				m.reply('🔍 جارٍ البحث عن الخطوط...');
 
 				let result = await dafont(query);
-				if (!result.length) throw `Font "${query}" tidak ditemukan`;
+				if (!result.length) throw `لم يتم العثور على الخط "${query}"`;
 
-				let teks = `*『 DAFONT SEARCH 』*`;
+				let teks = `*『 بحث DAFONT 』*`;
 
 				result.slice(0, 10).forEach((font, i) => {
-					teks += `
-
-*${i + 1}. ${font.name}*
-✍️ Creator : ${font.creator}
-⬇️ Download : ${font.total_down}
-🔗 ${font.link}`;
+					teks += `\n\n*${i + 1}. ${font.name}*\n✍️ المصمم : ${font.creator}\n⬇️ التحميلات : ${font.total_down}\n🔗 ${font.link}`;
 				});
 
-				teks += `\n\nGunakan:\n*.dafont dl [link_download]*`;
+				teks += `\n\nالاستخدام:\n*.دافونت تحميل [رابط_التحميل]*`;
 				m.reply(teks);
 			} catch (e) {
 				console.error(e);
-				m.reply('❌ Error saat mencari font');
+				m.reply('❌ خطأ أثناء البحث عن الخط');
 			}
 			break;
 
+		case 'تحميل':
 		case 'dl':
-			if (!args[1]) throw 'Mana Link Nya?';
+			if (!args[1]) throw 'أين الرابط؟';
 			const url = args[1];
-			if (!url.startsWith('https://dl.dafont.com/')) throw '❌ Link tidak valid';
+			if (!url.startsWith('https://dl.dafont.com/')) throw '❌ الرابط غير صالح';
 
 			try {
-				m.reply('⬇️ Downloading font...');
+				m.reply('⬇️ جارٍ تحميل الخط...');
 
 				const res = await fetch(url);
 
-				if (!res.ok) throw `Terjadi kesalahan ${res.statusText}`;
+				if (!res.ok) throw `حدث خطأ ${res.statusText}`;
 
 				const buffer = Buffer.from(await res.arrayBuffer());
 
@@ -74,49 +61,49 @@ let handler = async (m, { conn, args }) => {
 				);
 			} catch (e) {
 				console.error(e);
-				m.reply('❌ Gagal download font');
+				m.reply('❌ فشل تحميل الخط');
 			}
 			break;
 
 		default:
-			m.reply('*Subcommand Yang Tersedia :*\n.dafont search\n.dafont dl');
+			m.reply('*الأوامر الفرعية المتاحة :*\n.دافونت بحث\n.دافونت تحميل');
 	}
 };
 
 async function dafont(query) {
 	const res = await fetch('https://www.dafont.com/search.php?q=' + encodeURIComponent(query));
 
-	if (!res.ok) throw new Error(`Status ${res.status}`);
+	if (!res.ok) throw new Error(`الحالة ${res.status}`);
 
 	const data = await res.text();
 	const $ = cheerio.load(data);
 	const result = [];
 
 	$('.lv1left.dfbg').each((_, el) => {
-		const text = $(el).text().replace(/\s+/g, ' ').trim();
+		const node = $(el);
+		const text = node.text().replace(/\s+/g, ' ').trim();
 
-		const name = text.split(' by ')[0];
-		const creator = text.split(' by ')[1] || '-';
+		const name = text.split(' by ')[0].trim();
+		const creator = text.split(' by ')[1]?.trim() || '-';
 
-		const total_down = $(el).parent().find('.light').first().text().trim();
+		const total_down = node.nextAll('div.lv2right').first().find('span.light').text().trim();
 
-		const link = $(el).parent().find('a.dl').attr('href');
+		const href = node.nextAll('div.dlbox').first().find('a.dl').attr('href');
+		if (!href) return;
 
-		if (link) {
-			result.push({
-				name,
-				creator,
-				total_down,
-				link: 'https:' + link,
-			});
-		}
+		result.push({
+			name,
+			creator,
+			total_down,
+			link: href.startsWith('http') ? href : 'https:' + href,
+		});
 	});
 
 	return result;
 }
 
-handler.help = ['dafont'];
-handler.tags = ['downloader'];
-handler.command = /^dafont$/i;
+handler.help = ['دافونت']
+handler.tags = ['تحميل']
+handler.command = /^(دافونت|dafont)$/i
 
 export default handler;

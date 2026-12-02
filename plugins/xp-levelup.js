@@ -6,7 +6,7 @@ let handler = async (m) => {
 	const { min, xp, max } = xpRange(user.level, global.multiplier);
 
 	if (!canLevelUp(user.level, user.exp, global.multiplier)) {
-		await conn.reply(m.chat, `Level ${name} ${user.level} (${user.exp - min}/${xp})\nKurang ${max - user.exp} EXP lagi!`.trim(), m);
+		await conn.reply(m.chat, `المستوى ${name} ${user.level} (${user.exp - min}/${xp})\nينقص ${max - user.exp} EXP فقط!`.trim(), m);
 	}
 
 	let before = user.level * 1;
@@ -16,12 +16,12 @@ let handler = async (m) => {
 	}
 
 	if (before !== user.level) {
-		await conn.reply(m.chat, `${name} Level Up!\n_${before}_ -> ${user.level}`.trim(), m);
+		await conn.reply(m.chat, `${name} ارتفع مستواك!\n_${before}_ -> ${user.level}`.trim(), m);
 	}
 };
 
-handler.help = ['levelup'];
-handler.tags = ['xp'];
-handler.command = /^levelup$/i;
+handler.help = ['ترقية_مستوى']
+handler.tags = ['مستوى']
+handler.command = /^(ترقية_مستوى|levelup)$/i
 
 export default handler;

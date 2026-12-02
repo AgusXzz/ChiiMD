@@ -1,10 +1,10 @@
 let handler = async (m) => {
 	global.db.data.chats[m.chat].isBanned = true;
-	m.reply('Done!');
+	m.reply('تم!');
 };
-handler.help = ['banchat'];
-handler.tags = ['owner'];
-handler.command = /^(banchat|bnc)$/i;
+handler.help = ['حظر_الدردشة']
+handler.tags = ['مالك']
+handler.command = /^(حظر_الدردشة|banchat|bnc)$/i
 handler.owner = true;
 handler.group = true;
 export default handler;

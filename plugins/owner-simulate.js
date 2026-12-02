@@ -2,16 +2,12 @@ let handler = async (m, { conn, usedPrefix, command, args: [event] }) => {
 	if (!event)
 		return await conn.reply(
 			m.chat,
-			`contoh:
-${usedPrefix + command} welcome @user
-${usedPrefix + command} bye @user
-${usedPrefix + command} promote @user
-${usedPrefix + command} demote @user`.trim(),
+			`مثال:\n${usedPrefix + command} ترحيب @user\n${usedPrefix + command} وداع @user\n${usedPrefix + command} ترقية @user\n${usedPrefix + command} تخفيض @user`.trim(),
 			m
 		);
 	let part = m.mentionedJid[0] || m.sender;
 	let act = false;
-	m.reply(`*Simulating ${event}...*`);
+	m.reply(`*محاكاة ${event}...*`);
 	switch (event.toLowerCase()) {
 		case 'add':
 		case 'invite':
@@ -41,9 +37,9 @@ ${usedPrefix + command} demote @user`.trim(),
 			simulate: true,
 		});
 };
-handler.help = ['simulate'];
-handler.tags = ['owner'];
+handler.help = ['محاكاة']
+handler.tags = ['مالك']
 handler.owner = true;
 
-handler.command = /^(simulate|simulasi)$/i;
+handler.command = /^(محاكاة|simulate|simulasi)$/i
 export default handler;
