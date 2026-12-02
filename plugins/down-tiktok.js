@@ -7,20 +7,10 @@ let handler = async (m, { text, usedPrefix, command }) => {
 		if (parseUrl) {
 			m.react('🔁');
 			let res = await (await fetch(`https://www.tikwm.com/api/?url=${parseUrl}&hd=1`)).json();
-			if (!res || !res.data) 'Gagal mengambil data dari TikTok.';
+			if (!res || !res.data) 'فشل جلب البيانات من تيك توك.';
 
 			let data = res.data;
-			await m.reply(`# *TIKTOK DOWNLOADER*
-
-> *Judul*: ${data.title}
-> *Region*: ${data.region}
-> *Durasi*: ${formatDuration(data.duration)}
-> *Views*: ${formatNumber(data.play_count)}
-> *Komentar*: ${formatNumber(data.comment_count)}
-> *Share*: ${formatNumber(data.share_count)}
-> *Uploader*: ${data.author.nickname || data.author.unique_id}
-
-Mengirim.....`);
+			await m.reply(`# *تحميل من تيك توك*\n\n> *العنوان*: ${data.title}\n> *المنطقة*: ${data.region}\n> *المدة*: ${formatDuration(data.duration)}\n> *المشاهدات*: ${formatNumber(data.play_count)}\n> *التعليقات*: ${formatNumber(data.comment_count)}\n> *المشاركات*: ${formatNumber(data.share_count)}\n> *الرافع*: ${data.author.nickname || data.author.unique_id}\n\nجارٍ الإرسال.....`);
 
 			if (data.images && data.images.length > 0) {
 				if (data.images.length < 2) {
@@ -48,43 +38,28 @@ Mengirim.....`);
 					{ quoted: m }
 				);
 			} else {
-				m.reply('Musik tidak ditemukan, hanya akan mengirimkan media itu saja.');
+				m.reply('لم يتم العثور على الموسيقى، سيتم إرسال الوسائط فقط.');
 			}
 		} else if (input) {
 			let search = await (await fetch(`https://www.tikwm.com/api/feed/search?keywords=${input}&count=1&cursor=0&web=1&hd=1`)).json();
 			let video = search?.data?.videos[0];
-			if (!video) throw `Video tidak ditemukan untuk pencarian "${input}".`;
+			if (!video) throw `لم يتم العثور على فيديو لبحث "${input}".`;
 
-			let caption = `# *TIKTOK PLAYER*
-
-> *Judul:* ${video.title}
-> *Region:* ${video.region}
-> *Durasi:* ${formatDuration(video.duration)}
-> *Views:* ${formatNumber(video.play_count)}
-> *Komentar:* ${formatNumber(video.comment_count)}
-> *Share:* ${formatNumber(video.share_count)}
-> *Uploader:* ${video.author.nickname || video.author.unique_id}
-`.trim();
+			let caption = `# *مشغل تيك توك*\n\n> *العنوان:* ${video.title}\n> *المنطقة:* ${video.region}\n> *المدة:* ${formatDuration(video.duration)}\n> *المشاهدات:* ${formatNumber(video.play_count)}\n> *التعليقات:* ${formatNumber(video.comment_count)}\n> *المشاركات:* ${formatNumber(video.share_count)}\n> *الرافع:* ${video.author.nickname || video.author.unique_id}\n`.trim();
 			conn.sendFile(m.chat, 'https://www.tikwm.com' + video.play, '', caption, m);
 		} else {
 			let cmd = usedPrefix + command;
-			m.reply(`*TIKTOK DOWNLOADER*
-> _*• Search:*_ \`${cmd} [query]\`
-> _*• Download:*_ \`${cmd} [link]\`
-
-*C O N T O H:*
-> *• ${cmd}* cosplayer
-> *• ${cmd}* \`https://vt.tiktok.com/xxxxx\``);
+			m.reply(`*تحميل من تيك توك*\n> _*• بحث:*_ \`${cmd} [كلمة]\`\n> _*• تحميل:*_ \`${cmd} [رابط]\`\n\n*مثال:*\n> *• ${cmd}* cosplayer\n> *• ${cmd}* \`https://vt.tiktok.com/xxxxx\``);
 		}
 	} catch (err) {
 		console.error(err);
-		return m.reply('Terjadi kesalahan saat memproses permintaan');
+		return m.reply('حدث خطأ أثناء معالجة الطلب');
 	}
 };
 
-handler.help = ['tiktok'];
-handler.tags = ['downloader'];
-handler.command = /^(ttdl|tiktok|tt|tiktokdl)$/i;
+handler.help = ['تيك_توك']
+handler.tags = ['تحميل']
+handler.command = /^(تيك_توك|ttdl|tiktok|tt|tiktokdl)$/i
 handler.limit = true;
 
 export default handler;

@@ -1,30 +1,30 @@
 let confirm = {};
 
 async function handler(m, { conn, args }) {
-	if (m.sender in confirm) throw 'Kamu masih melakukan judi, tunggu sampai selesai!';
+	if (m.sender in confirm) throw 'أنت في جلسة مقامرة بالفعل، انتظر حتى تنتهي!';
 
 	try {
 		let user = global.db.data.users[m.sender];
 		let jumlah = args[0] && number(parseInt(args[0])) ? Math.max(parseInt(args[0]), 1) : /all/i.test(args[0]) ? Math.floor(user.money) : 1;
 
-		if (user.money < jumlah) return m.reply('Uang kamu tidak cukup!');
+		if (user.money < jumlah) return m.reply('مالك لا يكفي!');
 
 		confirm[m.sender] = {
 			count: jumlah,
 			timeout: setTimeout(() => {
-				m.reply('Waktu habis! Judi dibatalkan.');
+				m.reply('انتهى الوقت! تم إلغاء المقامرة.');
 				delete confirm[m.sender];
 			}, 60_000),
 		};
 
-		conn.reply(m.chat, `Apakah kamu yakin ingin judi?\n\n*Taruhan:* ${jumlah}\nWaktu: 60 detik\nBalas *Iya* untuk lanjut, *Tidak* untuk batal.`, m);
+		conn.reply(m.chat, `هل أنت متأكد من المقامرة؟\n\n*الرهان:* ${jumlah}\nالوقت: 60 ثانية\nردّ بـ *نعم* للمتابعة، أو *لا* للإلغاء.`, m);
 	} catch (e) {
 		console.error(e);
 		if (m.sender in confirm) {
 			clearTimeout(confirm[m.sender].timeout);
 			delete confirm[m.sender];
 		}
-		m.reply('Terjadi kesalahan (dibatalkan).');
+		m.reply('حدث خطأ (تم الإلغاء).');
 	}
 }
 
@@ -51,25 +51,20 @@ handler.before = async (m) => {
 		if (kamu > bot) {
 			user.money += taruhan;
 			status = 'Menang';
-			text = `Mendapatkan Uang Sebesar *+${taruhan}*`;
+			text = `ربحت مبلغ *+${taruhan}*`;
 		} else if (kamu < bot) {
 			user.money -= taruhan;
 			status = 'Kalah';
-			text = `Kehilangan Uang Sebesar *-${taruhan}*`;
+			text = `خسرت مبلغ *-${taruhan}*`;
 		} else {
 			let bonus = Math.floor(taruhan / 1.5);
 			user.money += bonus;
 			status = 'Seri';
-			text = `Mendapatkan Uang *+${bonus}*`;
+			text = `ربحت *+${bonus}*`;
 		}
 
 		m.reply(
-			`
-*Bot:*   ${bot}
-*Kamu:* ${kamu}
-
-Kamu *${status}*, Kamu ${text}
-            `.trim()
+			`\n*البوت:*   ${bot}\n*أنت:* ${kamu}\n\nأنت *${status}*، ${text}\n            `.trim()
 		);
 
 		delete confirm[m.sender];
@@ -87,9 +82,9 @@ Kamu *${status}*, Kamu ${text}
 	// Jika menjawab tapi bukan "iya/tidak", abaikan
 };
 
-handler.help = ['judi'];
-handler.tags = ['rpg'];
-handler.command = /^(judi|bet)$/i;
+handler.help = ['مقامرة']
+handler.tags = ['مغامرات']
+handler.command = /^(مقامرة|judi|bet)$/i
 
 export default handler;
 

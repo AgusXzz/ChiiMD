@@ -2,7 +2,7 @@
   <img src="media/thumbnail.jpg" alt="ChiiBot Banner" width="400"/>
 </p>
 
-<h1 align="center">ChiiBot - Bot WhatsApp Multi-Device</h1>
+<h1 align="center">شيبوت — بوت واتساب متعدد الأجهزة</h1>
 
 <p align="center">
   <a href="https://github.com/AgusXzz/ChiiMD"><img src="https://img.shields.io/github/stars/AgusXzz/ChiiMD?style=for-the-badge&logo=github&color=ffc107" alt="Stars"></a>
@@ -17,283 +17,281 @@
 </p>
 
 <p align="center">
-  <strong>ChiiBot</strong> adalah bot WhatsApp modern yang dibangun menggunakan <strong><a href="https://github.com/WhiskeySockets/Baileys">Baileys</a></strong> dengan dukungan Multi-Device. Bot ini dirancang untuk memberikan pengalaman yang mudah digunakan, ringan, dan mudah dikembangkan.
+  <strong>شيبوت</strong> بوت واتساب حديث مبني على <strong><a href="https://github.com/WhiskeySockets/Baileys">Baileys</a></strong> مع دعم تعدد الأجهزة. صُمم البوت ليمنحك تجربة سهلة وخفيفة وسهلة التطوير.
 </p>
 
 ---
 
-## 📝 Daftar Isi
+## 📝 الفهرس
 
-- [✨ Fitur Utama](#-fitur-utama)
-- [🚀 Instalasi & Penggunaan](#-instalasi--penggunaan)
-    - [Prasyarat](#prasyarat)
-    - [Langkah Instalasi](#langkah-instalasi)
-- [💡 Contoh Penggunaan](#-contoh-penggunaan)
-- [🔧 Konfigurasi](#-konfigurasi)
-- [📂 Struktur Proyek](#-struktur-proyek)
-- [🛠️ Troubleshooting](#️-troubleshooting)
-- [🤝 Kontribusi](#-kontribusi)
-- [📄 Lisensi](#-lisensi)
-- [🙏 Acknowledgments](#-acknowledgments)
-
----
-
-## ✨ Fitur Utama
-
-Bot ini dilengkapi dengan berbagai fitur yang terorganisir dalam plugin untuk memudahkan pengembangan dan maintenance.
-
-| Kategori           | Deskripsi                                                                     |
-| ------------------ | ----------------------------------------------------------------------------- |
-| **AI**             | Terintegrasi dengan GPT, Deepseek, dan Kimi untuk percakapan cerdas           |
-| **Downloader**     | Unduh media dari Instagram, TikTok, YouTube (MP3/MP4), MediaFire, dan lainnya |
-| **Hiburan**        | Perintah seru seperti `cekkhodam`, `truth`, `dare`, dan game interaktif       |
-| **Manajemen Grup** | Alat untuk admin seperti `hidetag`, `totag`, dan pengaturan grup              |
-| **Utilitas**       | Buat stiker, QR code, tingkatkan kualitas gambar (`hd`), dan banyak lagi      |
-| **Sistem XP**      | Sistem registrasi, level-up, dan tracking XP untuk pengguna                   |
-| **Owner**          | Perintah khusus untuk pemilik bot (ban, premium, broadcast, dll)              |
+- [✨ الميزات الرئيسية](#-الميزات-الرئيسية)
+- [🚀 التثبيت والاستخدام](#-التثبيت-والاستخدام)
+    - [المتطلبات](#المتطلبات)
+    - [خطوات التثبيت](#خطوات-التثبيت)
+- [💡 أمثلة على الاستخدام](#-أمثلة-على-الاستخدام)
+- [🔧 الإعدادات](#-الإعدادات)
+- [📂 هيكل المشروع](#-هيكل-المشروع)
+- [🛠️ حل المشاكل](#️-حل-المشاكل)
+- [🤝 المساهمة](#-المساهمة)
+- [📄 الترخيص](#-الترخيص)
+- [🙏 شكر وتقدير](#-شكر-وتقدير)
 
 ---
 
-## 🚀 Instalasi & Penggunaan
+## ✨ الميزات الرئيسية
 
-### Prasyarat
+يأتي البوت بمجموعة متنوعة من الميزات المنظمة في إضافات لتسهيل التطوير والصيانة.
 
-Pastikan sistem Anda memenuhi requirement berikut:
+| الفئة              | الوصف                                                                  |
+| ------------------ | ---------------------------------------------------------------------- |
+| **الذكاء الاصطناعي** | متكامل مع GPT و Deepseek و Kimi للمحادثات الذكية                        |
+| **التحميل**        | تحميل الوسائط من إنستغرام وتيك توك ويوتيوب (صوت/فيديو) وميديافاير وغيرها |
+| **الترفيه**        | أوامر ممتعة مثل `قرين` و `حقيقة` و `تحدي` وألعاب تفاعلية                |
+| **إدارة المجموعات** | أدوات للمشرفين مثل `إخفاء_الإشارة` و `إشارة_الجميع` وإعدادات المجموعة    |
+| **الأدوات**        | إنشاء ملصقات ورموز QR وتحسين جودة الصور (`تحسين`) والمزيد               |
+| **نظام الخبرة**    | نظام تسجيل وترقية المستويات وتتبع الخبرة للمستخدمين                     |
+| **المالك**         | أوامر خاصة بمالك البوت (حظر، تمييز، بث، وغيرها)                          |
 
-- **Node.js** v18.x atau lebih tinggi
-- **npm** atau **yarn** sebagai package manager
-- **Git** untuk cloning repository
-- Koneksi internet yang stabil
+---
 
-### Langkah Instalasi
+## 🚀 التثبيت والاستخدام
 
-1. **Clone repository ini:**
+### المتطلبات
+
+تأكد من أن نظامك يحقق المتطلبات التالية:
+
+- **Node.js** الإصدار 18.x أو أعلى
+- **npm** أو **yarn** كمدير حزم
+- **Git** لاستنساخ المستودع
+- اتصال إنترنت مستقر
+
+### خطوات التثبيت
+
+1. **استنسخ هذا المستودع:**
 
     ```bash
     git clone https://github.com/AgusXzz/ChiiMD.git
     cd ChiiMD
     ```
 
-2. **Install dependensi:**
+2. **ثبّت الاعتماديات:**
 
     ```bash
     npm install
     ```
 
-    Atau jika menggunakan yarn:
+    أو إذا كنت تستخدم yarn:
 
     ```bash
     yarn install
     ```
 
-3. **Konfigurasi bot:**
+3. **اضبط البوت:**
 
-    Edit file `config.js` sesuai kebutuhan Anda (nomor owner, prefix, dll).
+    عدّل ملف `config.js` حسب حاجتك (رقم المالك، البادئة، وغيرها).
 
-4. **Jalankan bot:**
+4. **شغّل البوت:**
 
     ```bash
     npm start
     ```
 
-    Atau:
+    أو:
 
     ```bash
     node index.js
     ```
 
-5. **Hubungkan ke WhatsApp:**
+5. **اربطه بواتساب:**
 
-    Masukkan pairing code yang muncul di terminal menggunakan aplikasi WhatsApp Anda untuk menghubungkan bot.
-
----
-
-## 💡 Contoh Penggunaan
-
-Berikut adalah beberapa contoh cara menggunakan perintah bot:
-
-### Utilitas
-
-- **Membuat stiker dari gambar:**
-
-    ```
-    Kirim gambar dengan caption: .sticker
-    ```
-
-- **Membuat QR code:**
-    ```
-    .qrcode https://example.com
-    ```
-
-### Downloader
-
-- **Mengunduh video TikTok:**
-
-    ```
-    .tiktok https://www.tiktok.com/@username/video/12345
-    ```
-
-- **Mengunduh audio dari YouTube:**
-    ```
-    .ytmp3 [URL YouTube]
-    ```
-
-### AI & Hiburan
-
-- **Menggunakan AI (GPT):**
-
-    ```
-    .gpt Siapakah penemu bola lampu?
-    ```
-
-- **Mencari tahu khodam Anda:**
-    ```
-    .cekkhodam
-    ```
-
-### Manajemen Grup
-
-- **Hide tag (tag semua anggota):**
-    ```
-    .hidetag [pesan]
-    ```
+    أدخل رمز الاقتران الذي يظهر في الطرفية عبر تطبيق واتساب لربط البوت.
 
 ---
 
-## 🔧 Konfigurasi
+## 💡 أمثلة على الاستخدام
 
-Anda dapat menyesuaikan berbagai aspek bot melalui file `config.js`:
+إليك بعض الأمثلة على كيفية استخدام أوامر البوت:
+
+### الأدوات
+
+- **إنشاء ملصق من صورة:**
+
+    ```
+    أرسل الصورة مع التعليق: .ملصق
+    ```
+
+- **إنشاء رمز QR:**
+    ```
+    .رمز_QR https://example.com
+    ```
+
+### التحميل
+
+- **تحميل فيديو من تيك توك:**
+
+    ```
+    .تيك_توك https://www.tiktok.com/@username/video/12345
+    ```
+
+- **تحميل صوت من يوتيوب:**
+    ```
+    .يوتيوب_صوت [رابط يوتيوب]
+    ```
+
+### الذكاء الاصطناعي والترفيه
+
+- **استخدام الذكاء الاصطناعي:**
+
+    ```
+    .ذكاء من اكتشف المصباح الكهربائي؟
+    ```
+
+- **معرفة قرينك:**
+    ```
+    .قرين أحمد
+    ```
+
+### إدارة المجموعات
+
+- **إخفاء الإشارة (الإشارة إلى جميع الأعضاء):**
+    ```
+    .إخفاء_الإشارة [الرسالة]
+    ```
+
+---
+
+## 🔧 الإعدادات
+
+يمكنك تخصيص جوانب متعددة من البوت عبر ملف `config.js`:
 
 ```javascript
-module.exports = {
-	owner: ['62xxx'], // Nomor owner
-	prefix: '.', // Prefix command
-	botName: 'ChiiBot',
-	// ... konfigurasi lainnya
-};
+global.owner = [['62xxx', 'الاسم', true]]; // رقم المالك
+global.namebot = 'شيبوت'; // اسم البوت
+global.wait = 'جارٍ التحميل...';
+global.eror = 'حدث خطأ...';
 ```
 
-**Parameter Konfigurasi:**
+**معاملات الإعدادات:**
 
-- `owner`: Array berisi nomor WhatsApp owner
-- `prefix`: Karakter prefix untuk perintah bot
-- `botName`: Nama bot yang akan ditampilkan
-- Dan parameter lainnya sesuai kebutuhan
+- `owner`: مصفوفة تحتوي على رقم واتساب المالك
+- `namebot`: اسم البوت الذي سيظهر
+- `wait` و `eror`: رسائل الانتظار والخطأ
+- ومعاملات أخرى حسب الحاجة
 
 ---
 
-## 📂 Struktur Proyek
+## 📂 هيكل المشروع
 
 ```
 ChiiMD/
-├── plugins/          # Folder utama untuk semua fitur bot
-│   ├── ai/          # Plugin AI (GPT, Deepseek, dll)
-│   ├── downloader/  # Plugin downloader
-│   ├── fun/         # Plugin hiburan
-│   └── ...          # Plugin lainnya
-├── lib/             # Library dan helper functions
-├── media/           # Aset media statis (gambar, audio, dll)
-├── database/        # Database storage (optional)
-├── config.js        # File konfigurasi utama
-├── index.js         # File entri utama aplikasi
-├── package.json     # Dependensi dan skrip proyek
-└── README.md        # Dokumentasi proyek
+├── plugins/          # المجلد الرئيسي لجميع ميزات البوت
+│   ├── ai/          # إضافات الذكاء الاصطناعي
+│   ├── downloader/  # إضافات التحميل
+│   ├── fun/         # إضافات الترفيه
+│   └── ...          # إضافات أخرى
+├── lib/             # المكتبات والدوال المساعدة
+├── media/           # أصول الوسائط الثابتة (صور، صوت، وغيرها)
+├── database/        # تخزين قاعدة البيانات (اختياري)
+├── config.js        # ملف الإعدادات الرئيسي
+├── index.js         # ملف الدخول الرئيسي للتطبيق
+├── package.json     # اعتماديات المشروع وسكربتاته
+└── README.md        # توثيق المشروع
 ```
 
 ---
 
-## 🛠️ Troubleshooting
+## 🛠️ حل المشاكل
 
-### Bot tidak bisa terhubung ke WhatsApp
+### البوت لا يتصل بواتساب
 
-- Pastikan Anda menggunakan pairing code yang benar
-- Periksa koneksi internet Anda
-- Hapus folder `session` dan coba hubungkan ulang
+- تأكد من استخدام رمز الاقتران الصحيح
+- تحقق من اتصالك بالإنترنت
+- احذف مجلد `session` وحاول الربط مرة أخرى
 
-### Error saat instalasi dependensi
+### خطأ أثناء تثبيت الاعتماديات
 
 ```bash
-# Hapus node_modules dan package-lock.json
+# احذف node_modules و package-lock.json
 rm -rf node_modules package-lock.json
 
-# Install ulang
+# أعد التثبيت
 npm install
 ```
 
-### Bot crash atau error
+### توقف البوت أو ظهور خطأ
 
-- Periksa log error di terminal
-- Pastikan Node.js versi 18.x atau lebih tinggi
-- Periksa apakah semua dependensi terinstall dengan benar
-
----
-
-## 🤝 Kontribusi
-
-Kontribusi sangat diterima dan dihargai! Berikut adalah cara berkontribusi:
-
-### Untuk Bug Fixes & Perbaikan Kecil
-
-1. **Fork repository ini**
-2. **Buat branch baru:**
-    ```bash
-    git checkout -b fix/nama-bug
-    ```
-3. **Commit perubahan Anda:**
-    ```bash
-    git commit -m "Fix: deskripsi singkat perbaikan"
-    ```
-4. **Push ke branch:**
-    ```bash
-    git push origin fix/nama-bug
-    ```
-5. **Buka Pull Request**
-
-### Untuk Fitur Baru
-
-1. **Buka issue terlebih dahulu** untuk mendiskusikan fitur yang ingin ditambahkan
-2. Setelah disetujui, ikuti langkah yang sama seperti di atas dengan branch:
-    ```bash
-    git checkout -b feat/nama-fitur
-    ```
-
-### Guidelines
-
-- Gunakan commit message yang jelas dan deskriptif
-- Pastikan code Anda mengikuti style guide yang ada
-- Test fitur Anda sebelum membuat PR
-- Update dokumentasi jika diperlukan
+- راجع سجل الأخطاء في الطرفية
+- تأكد من أن إصدار Node.js هو 18.x أو أعلى
+- تحقق من تثبيت جميع الاعتماديات بشكل صحيح
 
 ---
 
-## 📄 Lisensi
+## 🤝 المساهمة
 
-Proyek ini dilisensikan di bawah [MIT License](LICENSE). Anda bebas menggunakan, memodifikasi, dan mendistribusikan proyek ini sesuai ketentuan lisensi.
+المساهمات مرحب بها ومقدَّرة! إليك طريقة المساهمة:
+
+### لإصلاح الأخطاء والتحسينات الصغيرة
+
+1. **اعمل نسخة (Fork) من هذا المستودع**
+2. **أنشئ فرعًا جديدًا:**
+    ```bash
+    git checkout -b fix/اسم-الخطأ
+    ```
+3. **ثبّت تغييراتك:**
+    ```bash
+    git commit -m "إصلاح: وصف مختصر للإصلاح"
+    ```
+4. **ارفع إلى الفرع:**
+    ```bash
+    git push origin fix/اسم-الخطأ
+    ```
+5. **افتح طلب سحب (Pull Request)**
+
+### لإضافة ميزات جديدة
+
+1. **افتح تذكرة (Issue) أولًا** لمناقشة الميزة التي تريد إضافتها
+2. بعد الموافقة، اتبع نفس الخطوات أعلاه مع فرع:
+    ```bash
+    git checkout -b feat/اسم-الميزة
+    ```
+
+### الإرشادات
+
+- استخدم رسائل تثبيت واضحة ووصفية
+- تأكد من أن كودك يتبع دليل الأسلوب الموجود
+- اختبر ميزتك قبل إنشاء طلب السحب
+- حدّث التوثيق إذا لزم الأمر
 
 ---
 
-## 🙏 Acknowledgments
+## 📄 الترخيص
 
-- [Baileys](https://github.com/WhiskeySockets/Baileys) - Library WhatsApp Web API
-- Semua kontributor yang telah membantu mengembangkan proyek ini
-- Komunitas open source yang terus memberikan dukungan
+هذا المشروع مرخّص بموجب [رخصة MIT](LICENSE). أنت حر في استخدام المشروع وتعديله وتوزيعه وفقًا لشروط الترخيص.
 
 ---
 
-## 📞 Kontak & Dukungan
+## 🙏 شكر وتقدير
 
-Jika Anda memiliki pertanyaan atau membutuhkan bantuan:
+- [Baileys](https://github.com/WhiskeySockets/Baileys) — مكتبة واجهة برمجة واتساب ويب
+- جميع المساهمين الذين ساعدوا في تطوير هذا المشروع
+- مجتمع المصادر المفتوحة الذي يواصل تقديم الدعم
 
-- **Group WhatsApp:** [Join Group](https://chat.whatsapp.com/ELDiJRVGKAk5BpQ0o9cSr9?mode=hqrc)
-- **Channel WhatsApp:** [Follow Channel](https://whatsapp.com/channel/0029Vb5rT77Ae5Vqi7s27P3L)
-- **Issues:** [GitHub Issues](https://github.com/AgusXzz/ChiiMD/issues)
+---
+
+## 📞 التواصل والدعم
+
+إذا كانت لديك أسئلة أو تحتاج إلى مساعدة:
+
+- **مجموعة واتساب:** [انضم إلى المجموعة](https://chat.whatsapp.com/ELDiJRVGKAk5BpQ0o9cSr9?mode=hqrc)
+- **قناة واتساب:** [تابع القناة](https://whatsapp.com/channel/0029Vb5rT77Ae5Vqi7s27P3L)
+- **المشاكل:** [تذاكر GitHub](https://github.com/AgusXzz/ChiiMD/issues)
 
 ---
 
 <p align="center">
-  <em>Dibuat dengan ❤️ oleh <a href="https://github.com/AgusXzz">AgusXzz</a></em>
+  <em>صُنع بـ ❤️ بواسطة <a href="https://github.com/AgusXzz">AgusXzz</a></em>
 </p>
 
 <p align="center">
-  <strong>⭐ Jika proyek ini bermanfaat, jangan lupa berikan star! ⭐</strong>
+  <strong>⭐ إذا كان هذا المشروع مفيدًا، لا تنسَ منحه نجمة! ⭐</strong>
 </p>

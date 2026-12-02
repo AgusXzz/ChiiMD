@@ -12,26 +12,11 @@ let handler = async (m, { conn }) => {
 	let babi = global.db.data.users[m.sender].babi;
 	let ayam = global.db.data.users[m.sender].ayam;
 
-	let ndy = `List Hewan Di Kandang
-    
-• Banteng: ${banteng} Ekor
-• Harimau: ${harimau} Ekor
-• Gajah: ${gajah} Ekor
-• Kambing: ${kambing} Ekor
-• Panda: ${panda} Ekor
-• Buaya: ${buaya} Ekor
-• Kerbau: ${kerbau} Ekor
-• Sapi: ${sapi} Ekor
-• Monyet: ${monyet} Ekor
-• Babi Hutan: ${babihutan} Ekor
-• Babi: ${babi} Ekor
-• Ayam: ${ayam} Ekor
- 
- `.trim();
+	let ndy = `قائمة الحيوانات في الحظيرة\n    \n• ثور: ${banteng} رأس\n• نمر: ${harimau} رأس\n• فيل: ${gajah} رأس\n• ماعز: ${kambing} رأس\n• باندا: ${panda} رأس\n• تمساح: ${buaya} رأس\n• جاموس: ${kerbau} رأس\n• بقرة: ${sapi} رأس\n• قرد: ${monyet} رأس\n• خنزير بري: ${babihutan} رأس\n• خنزير: ${babi} رأس\n• دجاجة: ${ayam} رأس\n \n `.trim();
 	conn.reply(m.chat, ndy, m);
 };
-handler.help = ['kandang'];
-handler.tags = ['rpg'];
-handler.command = /^(kandang)$/i;
+handler.help = ['حظيرة']
+handler.tags = ['مغامرات']
+handler.command = /^(حظيرة|kandang)$/i
 
 export default handler;

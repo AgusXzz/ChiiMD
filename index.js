@@ -1,4 +1,4 @@
-console.log('🐾 Starting...');
+console.log('🐾 جارٍ التشغيل...');
 
 import { Worker } from 'worker_threads';
 import { join, dirname } from 'path';
@@ -26,7 +26,7 @@ function start(file) {
 	}
 
 	worker.on('message', (msg) => {
-		console.log('[MESSAGE]', msg);
+		console.log('[رسالة]', msg);
 
 		if (msg === 'restart' || msg === 'reset') {
 			restart();
@@ -34,12 +34,12 @@ function start(file) {
 	});
 
 	worker.on('exit', (code) => {
-		console.log('❗ Worker exited with code', code);
+		console.log('❗ توقف العامل بالرمز', code);
 		running = false;
 		if (code !== 0) {
 			restartTimer = setTimeout(
 				() => {
-					console.log('⏳ Auto restart...');
+					console.log('⏳ إعادة تشغيل تلقائية...');
 					restart();
 				},
 				30 * 60 * 1000
@@ -47,7 +47,7 @@ function start(file) {
 		}
 		watchFile(full, () => {
 			unwatchFile(full);
-			console.log('♻️ File updated → Restarting...');
+			console.log('♻️ تم تحديث الملف ← إعادة التشغيل...');
 			start(file);
 		});
 	});
@@ -58,12 +58,12 @@ function start(file) {
 			if (!cmd) return;
 
 			if (cmd === 'exit') {
-				console.log('⛔ Exiting...');
+				console.log('⛔ جارٍ الخروج...');
 				worker?.terminate();
 				process.exit(0);
 			}
 			if (cmd === 'restart' || cmd === 'reset') {
-				console.log('🍃Restart...');
+				console.log('🍃إعادة التشغيل...');
 				restart();
 			}
 

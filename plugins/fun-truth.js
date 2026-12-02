@@ -7,8 +7,8 @@ let handler = async (m) => {
 	m.reply(truth);
 };
 
-handler.help = ['truth'];
-handler.tags = ['fun'];
-handler.command = /^(truth)$/i;
+handler.help = ['حقيقة']
+handler.tags = ['ترفيه']
+handler.command = /^(حقيقة|truth)$/i
 
 export default handler;

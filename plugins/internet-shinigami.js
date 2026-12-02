@@ -4,12 +4,12 @@ import sizeOf from 'image-size';
 const BASE = 'https://api.shngm.io/v1';
 
 let handler = async (m, { conn, text, args, usedPrefix, command }) => {
-	if (!text) throw '❌ Masukkan judul manhwa';
+	if (!text) throw '❌ أدخل عنوان المانهوا';
 
 	const cmd = usedPrefix + command;
 	const type = args[0];
 
-	if (type === 'detail') {
+	if (type === 'detail' || type === 'تفاصيل') {
 		let [id, page = 1] = args[1].split('|');
 		page = Number(page);
 
@@ -19,44 +19,27 @@ let handler = async (m, { conn, text, args, usedPrefix, command }) => {
 		const d = detail.data;
 		const getNames = (key) => d.taxonomy[key].map((v) => v.name).join(', ') || '-';
 
-		const detailText = `
-📘 *${d.title}*
-🈶 ${d.alternative_title || '-'}
-
-⭐ Rating: *${d.user_rate}*
-👀 Views: *${d.view_count.toLocaleString()}*
-🏆 Rank: *${d.rank}*
-
-📅 Rilis: *${d.release_year}*
-🌍 Negara: *${d.country_id}*
-
-👤 Author: *${getNames('Author')}*
-🎨 Artist: *${getNames('Artist')}*
-🏷️ Genre: *${getNames('Genre')}*
-
-📝 *Sinopsis*:
-${d.description}
-`.trim();
+		const detailText = `\n📘 *${d.title}*\n🈶 ${d.alternative_title || '-'}\n\n⭐ التقييم: *${d.user_rate}*\n👀 المشاهدات: *${d.view_count.toLocaleString()}*\n🏆 الترتيب: *${d.rank}*\n\n📅 سنة الإصدار: *${d.release_year}*\n🌍 البلد: *${d.country_id}*\n\n👤 المؤلف: *${getNames('Author')}*\n🎨 الرسام: *${getNames('Artist')}*\n🏷️ النوع: *${getNames('Genre')}*\n\n📝 *القصة*:\n${d.description}\n`.trim();
 
 		let rows = chapters?.data?.map((v) => ({
-			title: `Chapter ${v.chapter_number}`,
+			title: `الفصل ${v.chapter_number}`,
 			description: new Date(v.release_date).toLocaleDateString('id-ID'),
-			id: `${cmd} read ${v.chapter_id}`,
+			id: `${cmd} قراءة ${v.chapter_id}`,
 		}));
 
 		if (page > 1) {
 			rows.push({
-				title: '⬅️ Prev Page',
-				description: `Halaman ${page - 1}`,
-				id: `${cmd} detail ${id}|${page - 1}`,
+				title: '⬅️ الصفحة السابقة',
+				description: `الصفحة ${page - 1}`,
+				id: `${cmd} تفاصيل ${id}|${page - 1}`,
 			});
 		}
 
 		if (page < chapters.meta.total_page) {
 			rows.push({
-				title: '➡️ Next Page',
-				description: `Halaman ${page + 1}`,
-				id: `${cmd} detail ${id}|${page + 1}`,
+				title: '➡️ الصفحة التالية',
+				description: `الصفحة ${page + 1}`,
+				id: `${cmd} تفاصيل ${id}|${page + 1}`,
 			});
 		}
 
@@ -66,13 +49,13 @@ ${d.description}
 				image: { url: d.cover_image_url },
 				text: detailText,
 				title: d.title,
-				footer: `Page ${page}/${chapters.meta.total_page || '1'}`,
+				footer: `الصفحة ${page}/${chapters.meta.total_page || '1'}`,
 				buttons: [
 					{
 						name: 'single_select',
 						buttonParamsJson: JSON.stringify({
-							title: '📖 Pilih Chapter',
-							sections: [{ title: 'Daftar Chapter', rows }],
+							title: '📖 اختر الفصل',
+							sections: [{ title: 'قائمة الفصول', rows }],
 						}),
 					},
 				],
@@ -81,10 +64,10 @@ ${d.description}
 		);
 	}
 
-	if (type === 'read') {
+	if (type === 'read' || type === 'قراءة') {
 		try {
 			const chapterId = args[1];
-			await m.reply('🔁 Membuat PDF...');
+			await m.reply('🔁 جارٍ إنشاء PDF...');
 
 			const res = await getJSON(`${BASE}/chapter/detail/${chapterId}`);
 			const c = res.data;
@@ -97,7 +80,7 @@ ${d.description}
 					document: pdf,
 					mimetype: 'application/pdf',
 					fileName: `${c.manga_id}-chapter-${c.chapter_number}.pdf`,
-					caption: `📖 Chapter ${c.chapter_number}`,
+					caption: `📖 الفصل ${c.chapter_number}`,
 				},
 				{ quoted: m }
 			);
@@ -111,26 +94,26 @@ ${d.description}
 
 	const res = await getJSON(`${BASE}/manga/list?page=${page}&page_size=15&q=${encodeURIComponent(query)}`);
 
-	if (!res.data?.length) throw `"${query}" tidak ditemukan`;
+	if (!res.data?.length) throw `لم يتم العثور على "${query}"`;
 
 	let rows = res.data.map((v) => ({
 		title: v.title,
 		description: `⭐ ${v.user_rate} | 👀 ${v.view_count.toLocaleString()}`,
-		id: `${cmd} detail ${v.manga_id}|1`,
+		id: `${cmd} تفاصيل ${v.manga_id}|1`,
 	}));
 
 	if (page > 1) {
 		rows.push({
-			title: '⬅️ Prev Page',
-			description: `Halaman ${page - 1}`,
+			title: '⬅️ الصفحة السابقة',
+			description: `الصفحة ${page - 1}`,
 			id: `${cmd} ${query}|${page - 1}`,
 		});
 	}
 
 	if (page < res.meta.total_page) {
 		rows.push({
-			title: '➡️ Next Page',
-			description: `Halaman ${page + 1}`,
+			title: '➡️ الصفحة التالية',
+			description: `الصفحة ${page + 1}`,
 			id: `${cmd} ${query}|${page + 1}`,
 		});
 	}
@@ -138,14 +121,14 @@ ${d.description}
 	return conn.sendButton(
 		m.chat,
 		{
-			text: `🔎 *Hasil Pencarian* "${query}"\n${res.data.length} ditemukan`,
-			title: 'MANHWA SEARCH',
-			footer: `Page ${page}/${res.meta.total_page}`,
+			text: `🔎 *نتائج البحث* "${query}"\nتم العثور على ${res.data.length}`,
+			title: 'بحث المانهوا',
+			footer: `الصفحة ${page}/${res.meta.total_page}`,
 			buttons: [
 				{
 					name: 'single_select',
 					buttonParamsJson: JSON.stringify({
-						title: '📚 Pilih Manhwa',
+						title: '📚 اختر المانهوا',
 						sections: [{ title: 'Hasil', rows }],
 					}),
 				},
@@ -155,14 +138,14 @@ ${d.description}
 	);
 };
 
-handler.help = ['shinigami'];
-handler.tags = ['internet'];
-handler.command = ['shinigami'];
+handler.help = ['مانهوا']
+handler.tags = ['إنترنت']
+handler.command = ['مانهوا', 'shinigami']
 export default handler;
 
 async function getJSON(url) {
 	const res = await fetch(url);
-	if (!res.ok) throw new Error(`Fetch error ${res.status} ${res.statusText}`);
+	if (!res.ok) throw new Error(`خطأ الجلب ${res.status} ${res.statusText}`);
 	return res.json();
 }
 
@@ -174,7 +157,7 @@ async function getBuffer(url) {
 	});
 
 	if (!res.ok) {
-		throw new Error(`Image fetch error ${res.status} ${res.statusText}`);
+		throw new Error(`خطأ جلب الصورة ${res.status} ${res.statusText}`);
 	}
 
 	return Buffer.from(await res.arrayBuffer());

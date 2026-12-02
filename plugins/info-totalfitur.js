@@ -1,9 +1,9 @@
 let handler = async (m) => {
 	let total = Object.values(global.plugins).filter((v) => v.help && v.tags).length;
-	conn.adReply(m.chat, `Total Fitur Bot Saat ini: ${total}`, './media/thumbnail.jpg', m, { title: 'Total Cintaku Padamu' });
+	conn.adReply(m.chat, `إجمالي ميزات البوت حاليًا: ${total}`, './media/thumbnail.jpg', m, { title: 'إجمالي حبي لك' });
 };
 
-handler.help = ['totalfitur'];
-handler.tags = ['info'];
-handler.command = ['totalfitur'];
+handler.help = ['إجمالي_الميزات']
+handler.tags = ['معلومات']
+handler.command = ['إجمالي_الميزات', 'totalfitur']
 export default handler;

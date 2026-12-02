@@ -4,11 +4,11 @@ let handler = async (m, { text, usedPrefix, command }) => {
 		const regex = /(https?:\/\/(?:www\.)?instagram\.com\/(p|reel)\/[a-zA-Z0-9_-]+\/?)/;
 		const parseUrl = input.match(regex)?.[0];
 
-		if (!parseUrl) throw `# Cara Penggunaan\n\n` + `> Masukkan URL Instagram untuk mengunduh konten\n\n` + `# Contoh Penggunaan\n` + `> *${usedPrefix + command} https://www.instagram.com/*`;
+		if (!parseUrl) throw `# طريقة الاستخدام\n\n` + `> أدخل رابط إنستغرام لتحميل المحتوى\n\n` + `# مثال على الاستخدام\n` + `> *${usedPrefix + command} https://www.instagram.com/*`;
 
 		const res = await igdl(parseUrl);
 
-		if (res.error) throw 'Gagal ambil konten dari Instagram~';
+		if (res.error) throw 'فشل جلب المحتوى من إنستغرام~';
 
 		const result = res.info;
 
@@ -30,14 +30,14 @@ let handler = async (m, { text, usedPrefix, command }) => {
 			conn.sendFile(m.chat, result[0].url, '', 'kyah', m);
 		}
 	} catch (err) {
-		console.error('Instagram Error:', err.message);
-		m.reply('Ada error waktu ambil media IG-nya~');
+		console.error('خطأ إنستغرام:', err.message);
+		m.reply('حدث خطأ أثناء جلب وسائط إنستغرام~');
 	}
 };
 
-handler.help = ['igdl'];
-handler.tags = ['downloader'];
-handler.command = /^(igdl|instagdramdl)$/i;
+handler.help = ['إنستجرام']
+handler.tags = ['تحميل']
+handler.command = /^(إنستجرام|igdl|instagdramdl)$/i
 handler.limit = true;
 
 export default handler;

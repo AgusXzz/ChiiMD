@@ -1,14 +1,14 @@
 let handler = async (m, { command }) => {
-	if (!m.quoted) throw 'Tag Pesan!';
-	if (!m.quoted.fileSha256) throw 'SHA256 Hash Missing';
+	if (!m.quoted) throw 'قم بالرد على رسالة!';
+	if (!m.quoted.fileSha256) throw 'بصمة SHA256 مفقودة';
 	let sticker = db.data.sticker;
 	let hash = m.quoted.fileSha256;
-	if (!(hash in sticker)) throw 'Hash not found in database';
-	sticker[hash].locked = !/^un/i.test(command);
+	if (!(hash in sticker)) throw 'البصمة غير موجودة في قاعدة البيانات';
+	sticker[hash].locked = !/^(فتح|un)/i.test(command);
 	m.reply('Done!');
 };
-handler.help = ['un', ''].map((v) => v + 'lockcmd');
-handler.tags = ['database'];
-handler.command = /^(un)?lockcmd$/i;
+handler.help = ['قفل_أمر', 'فتح_أمر'];
+handler.tags = ['قاعدة'];
+handler.command = /^(قفل_أمر|فتح_أمر|lockcmd|unlockcmd)$/i;
 
 export default handler;

@@ -3,14 +3,14 @@ import { delay } from 'baileys';
 import { toAudio } from '../lib/converter.js';
 
 let handler = async (m, { usedPrefix, command, text }) => {
-	if (!text) throw `Usage: ${usedPrefix + command} <YouTube Audio URL>`;
+	if (!text) throw `الاستخدام: ${usedPrefix + command} <رابط صوت يوتيوب>`;
 	m.react('🔁');
 	try {
 		const dl = await ytdown(text, 'audio');
 		const info = dl.info;
 		const sthumb = await conn.adReply(
 			m.chat,
-			`– 乂 *YouTube - Audio*\n> *- Judul :* ${info.title}\n> *- Channel :* ${info.uploader}\n> *- Durasi :* ${info.duration}\n> *- Views :* ${info.views}\n> *- Size :* ${info.size}`,
+			`– 乂 *يوتيوب - صوت*\n> *- العنوان :* ${info.title}\n> *- القناة :* ${info.uploader}\n> *- المدة :* ${info.duration}\n> *- المشاهدات :* ${info.views}\n> *- الحجم :* ${info.size}`,
 			info.thumbnail,
 			m,
 			{ title: info.title, source: text }
@@ -30,9 +30,9 @@ let handler = async (m, { usedPrefix, command, text }) => {
 		return m.reply(e.message);
 	}
 };
-handler.help = ['ytmp3'];
-handler.tags = ['downloader'];
-handler.command = /^(yta|ytmp3|ytaudio)$/i;
+handler.help = ['يوتيوب_صوت']
+handler.tags = ['تحميل']
+handler.command = /^(يوتيوب_صوت|yta|ytmp3|ytaudio)$/i
 handler.limit = true;
 
 export default handler;
@@ -44,14 +44,14 @@ export async function ytdown(url, type = 'video') {
 	if (api?.status == 'ERROR') throw new Error(api.message);
 
 	const media = api?.mediaItems?.find((m) => m.type.toLowerCase() === type.toLowerCase());
-	if (!media) throw new Error('Media type not found');
+	if (!media) throw new Error('نوع الوسائط غير موجود');
 
 	while (true) {
 		const { data: res } = await axios.get(media.mediaUrl);
 
-		if (res?.error === 'METADATA_NOT_FOUND') throw new Error('Metadata not found');
+		if (res?.error === 'METADATA_NOT_FOUND') throw new Error('البيانات الوصفية غير موجودة');
 
-		if (res?.percent === 'Completed' && res?.fileUrl !== 'In Processing...') {
+		if (res?.percent === 'Completed' && res?.fileUrl !== 'جارٍ المعالجة...') {
 			return {
 				info: {
 					title: api.title,

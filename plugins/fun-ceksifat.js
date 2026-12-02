@@ -1,48 +1,48 @@
 let handler = async (m, { text }) => {
-	if (!text) throw 'Masukkan namamu!';
+        if (!text) throw 'أدخل اسمك!';
 
-	m.reply(
-		`
-╭━━━°「 *Sifat ${text}* 」°━━━
+        m.reply(
+                `
+╭━━━°「 *طباع ${text}* 」°━━━
 ┃
-┃• Nama          : ${text}
-┃• Ahlak Baik    : ${randomPersen()}
-┃• Ahlak Buruk   : ${randomPersen()}
-┃• Orang yang    : ${pickRandom(['Baik Hati', 'Sombong', 'Pelit', 'Dermawan', 'Rendah Hati', 'Rendah Diri', 'Pemalu', 'Penakut', 'Pengusil', 'Cengeng'])}
-┃• Selalu        : ${pickRandom([
-			'Rajin',
-			'Malas',
-			'Membantu',
-			'Ngegosip',
-			'Jail',
-			'Gak jelas',
-			'Shopping',
-			'Chattan sama Doi',
-			'Chattan di WA karena Jomblo',
-			'Sedih',
-			'Kesepian',
-			'Bahagia',
-			'Ngocok tiap hari',
-		])}
-┃• Kecerdasan    : ${randomPersen()}
-┃• Kenakalan     : ${randomPersen()}
-┃• Keberanian    : ${randomPersen()}
-┃• Ketakutan     : ${randomPersen()}
+┃• الاسم          : ${text}
+┃• الأخلاق الحسنة : ${randomPersen()}
+┃• الأخلاق السيئة : ${randomPersen()}
+┃• نوعه           : ${pickRandom(['طيب القلب', 'مغرور', 'بخيل', 'كريم', 'متواضع', 'ضعيف الشخصية', 'خجول', 'جبان', 'مشاغب', 'بكّاء'])}
+┃• دائمًا         : ${pickRandom([
+                        'مجتهد',
+                        'كسول',
+                        'متعاون',
+                        'ثرثار',
+                        'مشاغب',
+                        'غير واضح',
+                        'يتسوق',
+                        'يتكلم مع حبيبه',
+                        'يتكلم في واتساب لأنه أعزب',
+                        'حزين',
+                        'وحيد',
+                        'سعيد',
+                        'يضحك طوال اليوم',
+                ])}
+┃• الذكاء         : ${randomPersen()}
+┃• الشقاوة        : ${randomPersen()}
+┃• الشجاعة        : ${randomPersen()}
+┃• الخوف          : ${randomPersen()}
 ╰━━━━━━━━━━━━━━━
 `.trim()
-	);
+        );
 };
 
-handler.help = ['ceksifat'];
-handler.tags = ['fun'];
-handler.command = /^ceksifat$/i;
+handler.help = ['طباعي <الاسم>'];
+handler.tags = ['ترفيه'];
+handler.command = /^(طباعي|فحص_الطباع)$/i;
 
 export default handler;
 
 function pickRandom(list) {
-	return list[Math.floor(Math.random() * list.length)];
+        return list[Math.floor(Math.random() * list.length)];
 }
 
 function randomPersen() {
-	return (Math.random() * 100).toFixed(1) + '%';
+        return (Math.random() * 100).toFixed(1) + '%';
 }

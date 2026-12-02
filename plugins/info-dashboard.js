@@ -11,15 +11,15 @@ let handler = async (m) => {
 	let handlers = stats
 		.slice(0, 50)
 		.map(({ name, total, last, success, lastSuccess }, i) => {
-			return `*${i + 1}.* *${name}*\n - *Hits* : ${total}\n - *Success* : ${success}\n - *Last Used* : ${getTime(last)}\n - *Last Success* : ${formatTime(lastSuccess)}`;
+			return `*${i + 1}.* *${name}*\n - *الاستخدامات* : ${total}\n - *النجاح* : ${success}\n - *آخر استخدام* : ${getTime(last)}\n - *آخر نجاح* : ${formatTime(lastSuccess)}`;
 		})
 		.join('\n\n');
 	m.reply(handlers);
 };
 
-handler.help = ['dashboard'];
-handler.command = ['dashboard', 'dash'];
-handler.tags = ['info'];
+handler.help = ['لوحة']
+handler.command = ['لوحة', 'dashbord', 'dash']
+handler.tags = ['معلومات']
 export default handler;
 
 function formatTime(time) {
@@ -28,7 +28,7 @@ function formatTime(time) {
 	const day = date.getDate();
 	const year = date.getFullYear();
 
-	return `${month} ${day}, ${year}`;
+	return `${day} ${month} ${year}`;
 }
 
 function getMonthName(month) {
@@ -38,14 +38,14 @@ function getMonthName(month) {
 
 function getTime(ms) {
 	var now = parseMs(+new Date() - ms);
-	if (now.days) return `${now.days} days ago`;
-	else if (now.hours) return `${now.hours} hours ago`;
-	else if (now.minutes) return `${now.minutes} minutes ago`;
-	else return `a few seconds ago`;
+	if (now.days) return `منذ ${now.days} يوم`;
+	else if (now.hours) return `منذ ${now.hours} ساعة`;
+	else if (now.minutes) return `منذ ${now.minutes} دقيقة`;
+	else return `قبل بضع ثوانٍ`;
 }
 
 function parseMs(ms) {
-	if (typeof ms !== 'number') throw 'Parameters must be filled with numbers';
+	if (typeof ms !== 'number') throw 'يجب أن تكون المعاملات أرقامًا';
 	return {
 		days: Math.trunc(ms / 86400000),
 		hours: Math.trunc(ms / 3600000) % 24,

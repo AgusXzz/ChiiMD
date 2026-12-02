@@ -1,5 +1,5 @@
 let handler = async (m) => {
-	let response = '• *PREMIUM SUBSCRIPTION*\n\n';
+	let response = '• *الاشتراك المميز*\n\n';
 	let totalPremium = 0;
 
 	for (let user in global.db.data.users) {
@@ -10,14 +10,14 @@ let handler = async (m) => {
 			let hours = Math.abs(Math.floor((global.db.data.users[user].premiumTime - new Date()) / (60 * 60 * 1000))) % 24;
 			let minutes = Math.abs(Math.floor((global.db.data.users[user].premiumTime - new Date()) / (60 * 1000))) % 60;
 
-			response += `∝───────•••───────\n◦  *${number}*\n•  ${name}\n*Active period*: ${days} Hari ${hours} Jam ${minutes} Menit\n∝───────•••───────\n`;
+			response += `∝───────•••───────\n◦  *${number}*\n•  ${name}\n*المدة المتبقية*: ${days} يوم ${hours} ساعة ${minutes} دقيقة\n∝───────•••───────\n`;
 
 			totalPremium++;
 		}
 	}
 
-	response += `┌  ◦  Total Premium : *${totalPremium}*\n`;
-	response += '└  ◦  Upgrade Premium: *.owner*';
+	response += `┌  ◦  إجمالي المميزين : *${totalPremium}*\n`;
+	response += '└  ◦  ترقية إلى مميز: *.مالك*';
 
 	m.reply(response, m.from, {
 		contextInfo: {
@@ -26,8 +26,8 @@ let handler = async (m) => {
 	});
 };
 
-handler.help = ['listpremium'];
-handler.command = /^(listprem(ium|iums)?)$/i;
-handler.tags = ['info'];
+handler.help = ['قائمة_المميزين']
+handler.command = /^(قائمة_المميزين|listprem(ium|iums)?)$/i
+handler.tags = ['معلومات']
 
 export default handler;

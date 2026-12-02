@@ -6,8 +6,8 @@ function handler(m) {
 		m
 	);
 }
-handler.help = ['owner'];
-handler.tags = ['main'];
-handler.command = ['owner', 'creator'];
+handler.help = ['مالك']
+handler.tags = ['رئيسي']
+handler.command = ['مالك', 'owner', 'creator']
 
 export default handler;

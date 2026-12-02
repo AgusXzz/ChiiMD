@@ -37,7 +37,7 @@ let handler = async (m, _2) => {
 			[conn, _2]
 		);
 	} catch (e) {
-		let err = syntaxerror(_text, 'Execution Function', {
+		let err = syntaxerror(_text, 'دالة التنفيذ', {
 			allowReturnOutsideFunction: true,
 			allowAwaitOutsideFunction: true,
 			sourceType: 'module',
@@ -50,7 +50,7 @@ let handler = async (m, _2) => {
 	}
 };
 handler.help = ['>', '=>'];
-handler.tags = ['owner'];
+handler.tags = ['مالك'];
 handler.customPrefix = /^=?> /;
 handler.command = /(?:)/i;
 handler.owner = true;

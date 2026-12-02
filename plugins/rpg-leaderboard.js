@@ -11,26 +11,7 @@ let handler = async (m, { conn, args, participants }) => {
 	let usersLevel = sortedLevel.map(enumGetKey);
 	let usersMoney = sortedMoney.map(enumGetKey);
 	let len = args[0] && args[0].length > 0 ? Math.min(10, Math.max(parseInt(args[0]), 10)) : Math.min(10, sortedExp.length);
-	let text = `
-• *XP Leaderboard Top ${len}* •
-Kamu: *${usersExp.indexOf(m.sender) + 1}* dari *${usersExp.length}*
-
-${sortedExp.slice(0, len).map(({ jid, exp }, i) => `${i + 1}. ${participants.some((p) => jid === p.jid) ? `(${conn.getName(jid)}) wa.me/` : '@'}${jid.split`@`[0]} *${exp} Exp*`).join`\n`}
-
-• *Limit Leaderboard Top ${len}* •
-Kamu: *${usersLim.indexOf(m.sender) + 1}* dari *${usersLim.length}*
-
-${sortedLim.slice(0, len).map(({ jid, limit }, i) => `${i + 1}. ${participants.some((p) => jid === p.jid) ? `(${conn.getName(jid)}) wa.me/` : '@'}${jid.split`@`[0]} *${limit} Limit*`).join`\n`}
-
-• *Level Leaderboard Top ${len}* •
-Kamu: *${usersLevel.indexOf(m.sender) + 1}* dari *${usersLevel.length}*
-
-${sortedLevel.slice(0, len).map(({ jid, level }, i) => `${i + 1}. ${participants.some((p) => jid === p.jid) ? `(${conn.getName(jid)}) wa.me/` : '@'}${jid.split`@`[0]} *Level ${level}*`).join`\n`}
-
-• *Money Leaderboard Top ${len}* •
-Kamu: *${usersMoney.indexOf(m.sender) + 1}* dari *${usersMoney.length}*
-
-${sortedMoney.slice(0, len).map(({ jid, money }, i) => `${i + 1}. ${participants.some((p) => jid === p.jid) ? `(${conn.getName(jid)}) wa.me/` : '@'}${jid.split`@`[0]} *Money ${money}*`).join`\n`}
+	let text = `\n• *المتصدرون في الخبرة — أفضل ${len}* •\nترتيبك: *${usersExp.indexOf(m.sender) + 1}* من *${usersExp.length}*\n\n${sortedExp.slice(0, len).map(({ jid, exp }, i) => `${i + 1}. ${participants.some((p) => jid === p.jid) ? `(${conn.getName(jid)}) wa.me/` : '@'}${jid.split`@`[0]} *${exp} خبرة*`).join`\n`}\n\n• *المتصدرون في الرصيد — أفضل ${len}* •\nترتيبك: *${usersLim.indexOf(m.sender) + 1}* من *${usersLim.length}*\n\n${sortedLim.slice(0, len).map(({ jid, limit }, i) => `${i + 1}. ${participants.some((p) => jid === p.jid) ? `(${conn.getName(jid)}) wa.me/` : '@'}${jid.split`@`[0]} *${limit} رصيد*`).join`\n`}\n\n• *المتصدرون في المستوى — أفضل ${len}* •\nترتيبك: *${usersLevel.indexOf(m.sender) + 1}* من *${usersLevel.length}*\n\n${sortedLevel.slice(0, len).map(({ jid, level }, i) => `${i + 1}. ${participants.some((p) => jid === p.jid) ? `(${conn.getName(jid)}) wa.me/` : '@'}${jid.split`@`[0]} *المستوى ${level}*`).join`\n`}\n\n• *المتصدرون في المال — أفضل ${len}* •\nترتيبك: *${usersMoney.indexOf(m.sender) + 1}* من *${usersMoney.length}*\n\n${sortedMoney.slice(0, len).map(({ jid, money }, i) => `${i + 1}. ${participants.some((p) => jid === p.jid) ? `(${conn.getName(jid)}) wa.me/` : '@'}${jid.split`@`[0]} *${money} مال*`).join`\n`}
 `.trim();
 	let lbnya = 'https://files.cults3d.com/uploaders/21646250/illustration-file/4fcb5125-8c8b-40b1-ae64-62feea6cb2a2/ousamaall.png';
 	conn.sendFile(m.chat, lbnya, '', text, m, {
@@ -39,9 +20,9 @@ ${sortedMoney.slice(0, len).map(({ jid, money }, i) => `${i + 1}. ${participants
 		},
 	});
 };
-handler.help = ['leaderboard'];
-handler.tags = ['rpg'];
-handler.command = /^(leaderboard|lb)$/i;
+handler.help = ['المتصدرون']
+handler.tags = ['مغامرات']
+handler.command = /^(المتصدرون|leadersort|lb)$/i
 handler.group = true;
 handler.exp = 0;
 

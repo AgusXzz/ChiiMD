@@ -2,7 +2,7 @@
 
 let handler = async (m, { conn, args }) => {
 	try {
-		if (!args[0]) throw '*Example :* .ssweb https://sfile.mobi';
+		if (!args[0]) throw '*مثال :* .لقطة_موقع https://sfile.mobi';
 		let buff = await ssweb.capture(args[0]);
 		conn.sendMessage(m.chat, { image: buff }, { quoted: m });
 	} catch (e) {
@@ -10,9 +10,9 @@ let handler = async (m, { conn, args }) => {
 	}
 };
 
-handler.help = ['ssweb'];
-handler.command = ['ssweb'];
-handler.tags = ['tools'];
+handler.help = ['لقطة_موقع']
+handler.command = ['لقطة_موقع', 'ssweb']
+handler.tags = ['أدوات']
 
 export default handler;
 
@@ -23,14 +23,14 @@ const ssweb = {
 		maxOutputLength: 200,
 	}),
 	pretyError(string) {
-		if (!string) return '(empty message)';
+		if (!string) return '(رسالة فارغة)';
 		let message = '';
 		try {
 			message = JSON.stringify(string, null, 2);
 		} catch {
 			message = string;
 		}
-		return message.length >= this._static.maxOutputLength ? message.substring(0, this._static.maxOutputLength) + ' [trimmed]' : message;
+		return message.length >= this._static.maxOutputLength ? message.substring(0, this._static.maxOutputLength) + ' [مختصر]' : message;
 	},
 	async getCookie() {
 		const r = await fetch(this._static.baseUrl, { headers: this._static.baseHeaders });
@@ -41,11 +41,11 @@ const ssweb = {
 				?.split(',')
 				.map((v) => v.split(';')[0])
 				.join('; ') || '';
-		if (!cookie) throw Error('gagal mendapatkan kuki');
+		if (!cookie) throw Error('فشل الحصول على الكوكيز');
 		return { cookie };
 	},
 	async getBuffer(reqObj, cookie) {
-		if (reqObj.status !== 'success') throw Error('status nya gak sukses');
+		if (reqObj.status !== 'success') throw Error('الحالة غير ناجحة');
 		const { link } = reqObj;
 		const r = await fetch(this._static.baseUrl + '/' + link, { headers: { cookie } });
 		if (!r.ok) throw Error(`${r.status} ${r.statusText} ${this.pretyError(await r.text())}`);
@@ -68,7 +68,7 @@ const ssweb = {
 		return { reqObj };
 	},
 	async capture(url) {
-		if (!url) throw Error('param url gak boleh kosong');
+		if (!url) throw Error('معامل الرابط لا يجب أن يكون فارغًا');
 		const { cookie } = await this.getCookie();
 		const { reqObj } = await this.req(url, cookie);
 		const { buffer } = await this.getBuffer(reqObj, cookie);

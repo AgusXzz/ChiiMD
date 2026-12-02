@@ -1,6 +1,6 @@
 let handler = async (m, { text, usedPrefix, command }) => {
 	const input = m.quoted ? m.quoted.text : text;
-	if (!input) throw `Masukkan pertanyaan atau perintah!\n\nContoh:\n${usedPrefix + command} apa itu AI`;
+	if (!input) throw `أدخل سؤالًا أو أمرًا!\n\nمثال:\n${usedPrefix + command} ما هو الذكاء الاصطناعي`;
 
 	if (!conn.deepseek) conn.deepseek = {};
 	if (!conn.deepseek[m.sender]) conn.deepseek[m.sender] = [];
@@ -11,14 +11,14 @@ let handler = async (m, { text, usedPrefix, command }) => {
 		conn.deepseek[m.sender].push({ role: 'assistant', content: res });
 		m.reply(res);
 	} catch (err) {
-		m.reply('Terjadi Kesalahan');
+		m.reply('حدث خطأ');
 		console.error(err);
 	}
 };
 
-handler.help = ['deepseek'];
-handler.tags = ['ai'];
-handler.command = /^deepseek|depseek|deepsek|dipsek$/i;
+handler.help = ['ذكاء']
+handler.tags = ['ذكاء']
+handler.command = /^(ذكاء|deepseek|depseek|deepsek|dipsek)$/i
 handler.register = true;
 handler.limit = true;
 

@@ -8,23 +8,24 @@ let handler = async (m, { args, usedPrefix, command }) => {
 		who = args[1] + '@s.whatsapp.net';
 	}
 
-	if (!who) throw `Siapa yang ingin diubah status premium-nya?`;
+	if (!who) throw `من تريد تغيير حالة عضويته المميزة؟`;
 
 	let user = db.data.users[who];
 
 	switch (command) {
+		case 'إضافة_مميز':
 		case 'addprem':
 		case 'tambahprem':
 		case '+prem':
-			if (!args[0]) throw `Mau berapa hari??`;
+			if (!args[0]) throw `كم يومًا؟`;
 
 			if (args[0] == 'permanen') {
 				user.premium = true;
 				user.premiumTime = null;
-				await m.reply(`✅ *Success* \n\n*Nama:* ${user.name}\n*Status Premium:* Permanen\n*Tanggal:* ${new Date().toLocaleDateString()}`);
-				await conn.reply(who, `✨ *Premium Info*\n\n*Nama:* ${user.name}\n*Status Premium:* Permanen\n*Tanggal:* ${new Date().toLocaleDateString()}`, null);
+				await m.reply(`✅ *تم* \n\n*الاسم:* ${user.name}\n*الحالة المميزة:* دائم\n*التاريخ:* ${new Date().toLocaleDateString()}`);
+				await conn.reply(who, `✨ *معلومات العضوية المميزة*\n\n*الاسم:* ${user.name}\n*الحالة المميزة:* دائم\n*التاريخ:* ${new Date().toLocaleDateString()}`, null);
 			} else {
-				if (isNaN(args[0])) throw `⚠️ Hanya Nomor!\n\nContoh:\n${usedPrefix + command} 30 @${m.sender.split`@`[0]}`;
+				if (isNaN(args[0])) throw `⚠️ أرقام فقط!\n\nمثال:\n${usedPrefix + command} 30 @${m.sender.split`@`[0]}`;
 				let txt = args[0];
 				let jumlahHari = 86400000 * txt;
 
@@ -38,28 +39,29 @@ let handler = async (m, { args, usedPrefix, command }) => {
 
 				let tanggalBerakhir = new Date(user.premiumTime).toLocaleDateString();
 
-				await m.reply(`✅ *Success* \n\n*Nama:* ${user.name}\n*Durasi:* ${txt} Hari\n*Mulai:* ${now.toLocaleDateString()}\n*Berakhir:* ${tanggalBerakhir}`);
-				await conn.reply(who, `✨ *Premium Info*\n\n*Nama:* ${user.name}\n*Durasi:* ${txt} Hari\n*Mulai:* ${now.toLocaleDateString()}\n*Berakhir:* ${tanggalBerakhir}`, null);
+				await m.reply(`✅ *تم* \n\n*الاسم:* ${user.name}\n*المدة:* ${txt} يوم\n*البداية:* ${now.toLocaleDateString()}\n*النهاية:* ${tanggalBerakhir}`);
+				await conn.reply(who, `✨ *معلومات العضوية المميزة*\n\n*الاسم:* ${user.name}\n*المدة:* ${txt} يوم\n*البداية:* ${now.toLocaleDateString()}\n*النهاية:* ${tanggalBerakhir}`, null);
 			}
 			break;
 
+		case 'حذف_مميز':
 		case 'delprem':
 		case 'hapusprem':
 		case '-prem':
 			user.premium = false;
 			user.premiumTime = 0;
-			await m.reply(`⚠️ *Success* \n\n*Nama:* ${user.name}\nStatus premium dihapus pada ${new Date().toLocaleDateString()}.`);
-			await conn.reply(who, `✨ *Premium Info*\n\n*Nama:* ${user.name}\nStatus premium dihapus pada ${new Date().toLocaleDateString()}.`, null);
+			await m.reply(`⚠️ *تم* \n\n*الاسم:* ${user.name}\nتم حذف العضوية المميزة بتاريخ ${new Date().toLocaleDateString()}.`);
+			await conn.reply(who, `✨ *معلومات العضوية المميزة*\n\n*الاسم:* ${user.name}\nتم حذف العضوية المميزة بتاريخ ${new Date().toLocaleDateString()}.`, null);
 			break;
 
 		default:
-			throw `Command tidak valid. Gunakan addprem atau delprem.`;
+			throw `أمر غير صالح. استخدم إضافة_مميز أو حذف_مميز.`;
 	}
 };
 
-handler.help = ['addprem', 'delprem'];
-handler.tags = ['owner'];
-handler.command = /^(add|tambah|\+|del|hapus|-)p(rem)?$/i;
+handler.help = ['إضافة_مميز', 'حذف_مميز']
+handler.tags = ['مالك']
+handler.command = /^(إضافة_مميز|حذف_مميز|(add|tambah|\+|del|hapus|-)p(rem)?)$/i
 handler.group = false;
 handler.owner = true;
 

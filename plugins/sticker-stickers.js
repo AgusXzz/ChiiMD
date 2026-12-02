@@ -4,7 +4,7 @@ let handler = async (m, { text }) => {
 
 	if (/image|video|webp/.test(mime)) {
 		if ((q.msg?.seconds || q.seconds) > 10) {
-			return m.reply('Video harus berdurasi di bawah 10 detik.');
+			return m.reply('يجب أن يكون الفيديو أقل من 10 ثوانٍ.');
 		}
 
 		let media = await q.download();
@@ -15,13 +15,13 @@ let handler = async (m, { text }) => {
 		}
 		conn.sendSticker(m.chat, media, m, exif);
 	} else {
-		m.reply('Kirim atau reply media untuk dijadikan stiker.');
+		m.reply('أرسل أو ردّ على وسائط لتحويلها إلى ملصق.');
 	}
 };
 
-handler.help = ['sticker'];
-handler.tags = ['sticker'];
-handler.command = /^s(tic?ker)?(gif)?$/i;
+handler.help = ['ملصق']
+handler.tags = ['ملصقات']
+handler.command = /^(ملصق|s(tic?ker)?(gif)?)$/i
 handler.register = true;
 
 export default handler;

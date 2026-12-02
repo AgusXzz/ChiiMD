@@ -1,28 +1,19 @@
 let handler = async (m) => {
 	try {
 		const raw = await fetch('https://api.github.com/repos/AgusXzz/ChiiMD');
-		if (!raw.ok) return m.reply('Gagal Mendapatkan Info Repository');
+		if (!raw.ok) return m.reply('فشل الحصول على معلومات المستودع');
 		const res = await raw.json();
 
-		m.reply(`*Informasi Script*\n
-✨ *Nama:* ${res.name}
-👤 *Pemilik:* ${res.owner.login ?? '-'}
-⭐ *Star:* ${res.stargazers_count ?? 0}
-🍴 *Forks:* ${res.forks ?? 0}
-📅 *Dibuat sejak:* ${toTime(res.created_at)}
-♻️ *Terakhir update:* ${toTime(res.updated_at)}
-🚀 *Terakhir publish:* ${toTime(res.pushed_at)}
-🔗 *Link:* ${res.html_url}
-`);
+		m.reply(`*معلومات السكربت*\n\n✨ *الاسم:* ${res.name}\n👤 *المالك:* ${res.owner.login ?? '-'}\n⭐ *النجوم:* ${res.stargazers_count ?? 0}\n🍴 *النسخ:* ${res.forks ?? 0}\n📅 *أُنشئ منذ:* ${toTime(res.created_at)}\n♻️ *آخر تحديث:* ${toTime(res.updated_at)}\n🚀 *آخر نشر:* ${toTime(res.pushed_at)}\n🔗 *الرابط:* ${res.html_url}\n`);
 	} catch (err) {
 		console.error(err);
-		return m.reply('Coba lagi nanti.');
+		return m.reply('حاول لاحقًا.');
 	}
 };
 
-handler.help = ['script'];
-handler.tags = ['info'];
-handler.command = ['sc', 'script', 'esce'];
+handler.help = ['سكربت']
+handler.tags = ['معلومات']
+handler.command = ['سكربت', 'sc', 'script', 'esce']
 
 export default handler;
 
@@ -37,10 +28,10 @@ function toTime(time) {
 	const mn = Math.floor(diff / 2592000);
 	const y = Math.floor(diff / 31536000);
 
-	if (diff < 60) return `${diff} detik yang lalu`;
-	if (m < 60) return `${m} menit yang lalu`;
-	if (h < 24) return `${h} jam yang lalu`;
-	if (d < 30) return `${d} hari yang lalu`;
-	if (mn < 12) return `${mn} bulan yang lalu`;
-	return `${y} tahun yang lalu`;
+	if (diff < 60) return `منذ ${diff} ثانية`;
+	if (m < 60) return `منذ ${m} دقيقة`;
+	if (h < 24) return `منذ ${h} ساعة`;
+	if (d < 30) return `منذ ${d} يوم`;
+	if (mn < 12) return `منذ ${mn} شهر`;
+	return `منذ ${y} سنة`;
 }

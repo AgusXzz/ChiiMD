@@ -65,7 +65,7 @@ export async function handler(chatUpdate) {
 					console.error(e);
 					for (let [jid] of global.owner.filter(([number, _, isDeveloper]) => isDeveloper && number)) {
 						let data = (await conn.onWhatsApp(jid))[0] || {};
-						if (data.exists) m.reply(`*Plugin:* ${name}\n*Sender:* ${m.sender}\n*Chat:* ${m.chat}\n*Command:* ${m.text}\n\n\`\`\`${format(e)}\`\`\``.trim(), data.jid);
+						if (data.exists) m.reply(`*الإضافة:* ${name}\n*المرسل:* ${m.sender}\n*المحادثة:* ${m.chat}\n*الأمر:* ${m.text}\n\n\`\`\`${format(e)}\`\`\``.trim(), data.jid);
 					}
 				}
 			}
@@ -186,14 +186,14 @@ export async function handler(chatUpdate) {
 				m.isCommand = true;
 				let xp = 'exp' in plugin ? parseInt(plugin.exp) : 17; // XP Earning per command
 				if (xp > 200)
-					m.reply('Ngecit -_-'); // Hehehe
+					m.reply('غشاش -_-'); // هههه
 				else m.exp += xp;
 				if (!isPrems && plugin.limit && global.db.data.users[m.sender].limit < plugin.limit * 1) {
-					this.reply(m.chat, `[❗] Limit anda habis, silahkan beli melalui *${usedPrefix}buy limit*`, m);
+					this.reply(m.chat, `[❗] انتهى رصيدك، يرجى الشراء عبر *${usedPrefix}شراء رصيد*`, m);
 					continue; // Limit habis
 				}
 				if (plugin.level > _user.level) {
-					this.reply(m.chat, `[💬] Diperlukan level ${plugin.level} untuk menggunakan perintah ini\n*Level mu:* ${_user.level} 📊`, m);
+					this.reply(m.chat, `[💬] تحتاج إلى المستوى ${plugin.level} لاستخدام هذا الأمر\n*مستواك:* ${_user.level} 📊`, m);
 					continue; // If the level has not been reached
 				}
 				let extra = {
@@ -233,7 +233,7 @@ export async function handler(chatUpdate) {
 								let data = (await conn.onWhatsApp(jid))[0] || {};
 								if (data.exists)
 									m.reply(
-										`*🗂️ Plugin:* ${m.plugin}\n*👤 Sender:* ${m.sender}\n*💬 Chat:* ${m.chat}\n*💻 Command:* ${usedPrefix}${command} ${args.join(' ')}\n📄 *Error Logs:*\n\n\`\`\`${text}\`\`\``.trim(),
+										`*🗂️ الإضافة:* ${m.plugin}\n*👤 المرسل:* ${m.sender}\n*💬 المحادثة:* ${m.chat}\n*💻 الأمر:* ${usedPrefix}${command} ${args.join(' ')}\n📄 *سجل الخطأ:*\n\n\`\`\`${text}\`\`\``.trim(),
 										data.jid
 									);
 							}
@@ -247,7 +247,7 @@ export async function handler(chatUpdate) {
 							console.error(e);
 						}
 					}
-					if (m.limit) m.reply(+m.limit + ' Limit terpakai ✔️');
+					if (m.limit) m.reply('تم استهلاك ' + +m.limit + ' من الرصيد ✔️');
 				}
 				break;
 			}
@@ -312,11 +312,11 @@ export async function participantsUpdate({ id, participants, action, simulate = 
 				for (let user of participants) {
 					user = this.getJid(user?.phoneNumber || user.id);
 					const tamnel = await this.profilePictureUrl(user, 'image', 'buffer');
-					text = (action === 'add' ? chat.sWelcome || this.welcome || conn.welcome || 'Welcome, @user!' : chat.sBye || this.bye || conn.bye || 'Bye, @user!')
+					text = (action === 'add' ? chat.sWelcome || this.welcome || conn.welcome || 'أهلًا بك، @user!' : chat.sBye || this.bye || conn.bye || 'إلى اللقاء، @user!')
 						.replace('@user', `@${user.split('@')[0]}`)
 						.replace('@subject', this.getName(id))
 						.replace('@desc', groupMetadata.desc || '');
-					this.adReply(id, text, tamnel, null, { title: action == 'add' ? '💌 WELCOME' : '🐾 BYE', description: action == 'add' ? 'YAELAH BEBAN GROUP NAMBAH 1 :(' : 'BYE BEBAN! :)' });
+					this.adReply(id, text, tamnel, null, { title: action == 'add' ? '💌 ترحيب' : '🐾 وداع', description: action == 'add' ? 'عضو جديد انضم إلى المجموعة :(' : 'إلى اللقاء! :)' });
 				}
 			}
 			break;
@@ -326,8 +326,8 @@ export async function participantsUpdate({ id, participants, action, simulate = 
 				let user = this.getJid(users?.phoneNumber || users.id);
 				text = (
 					action === 'promote'
-						? chat.sPromote || this.spromote || conn.spromote || '@user ```is now Admin```'
-						: chat.sDemote || this.sdemote || conn.sdemote || '@user ```is no longer Admin```'
+						? chat.sPromote || this.spromote || conn.spromote || '@user ```أصبح مشرفًا الآن```'
+						: chat.sDemote || this.sdemote || conn.sdemote || '@user ```لم يعد مشرفًا الآن```'
 				)
 					.replace('@user', '@' + user.split('@')[0])
 					.replace('@subject', this.getName(id))
@@ -348,10 +348,10 @@ export async function groupsUpdate(groupsUpdate) {
 		let chats = global.db.data.chats[id],
 			text = '';
 		if (!chats?.detect) continue;
-		if (groupUpdate.desc) text = (chats.sDesc || this.sDesc || conn.sDesc || '```Description has been changed to```\n@desc').replace('@desc', groupUpdate.desc);
-		if (groupUpdate.subject) text = (chats.sSubject || this.sSubject || conn.sSubject || '```Subject has been changed to```\n@subject').replace('@subject', groupUpdate.subject);
-		if (groupUpdate.icon) text = (chats.sIcon || this.sIcon || conn.sIcon || '```Icon has been changed to```').replace('@icon', groupUpdate.icon);
-		if (groupUpdate.revoke) text = (chats.sRevoke || this.sRevoke || conn.sRevoke || '```Group link has been changed to```\n@revoke').replace('@revoke', groupUpdate.revoke);
+		if (groupUpdate.desc) text = (chats.sDesc || this.sDesc || conn.sDesc || '```تم تغيير الوصف إلى```\n@desc').replace('@desc', groupUpdate.desc);
+		if (groupUpdate.subject) text = (chats.sSubject || this.sSubject || conn.sSubject || '```تم تغيير اسم المجموعة إلى```\n@subject').replace('@subject', groupUpdate.subject);
+		if (groupUpdate.icon) text = (chats.sIcon || this.sIcon || conn.sIcon || '```تم تغيير الأيقونة```').replace('@icon', groupUpdate.icon);
+		if (groupUpdate.revoke) text = (chats.sRevoke || this.sRevoke || conn.sRevoke || '```تم تغيير رابط المجموعة إلى```\n@revoke').replace('@revoke', groupUpdate.revoke);
 		if (!text) continue;
 		await this.sendMessage(id, { text, mentions: this.parseMention(text) });
 	}
@@ -368,9 +368,9 @@ export async function deleteUpdate(message) {
 		await this.reply(
 			msg.chat,
 			`
-Terdeteksi @${participant.split`@`[0]} telah menghapus pesan
-Untuk mematikan fitur ini, ketik
-*.enable delete*
+تم اكتشاف أن @${participant.split`@`[0]} حذف رسالة
+لإيقاف هذه الميزة اكتب
+*.تفعيل حذف*
 `.trim(),
 			msg,
 			{
@@ -385,15 +385,15 @@ Untuk mematikan fitur ini, ketik
 
 global.dfail = (type, m, conn) => {
 	let msg = {
-		rowner: 'Only Developer - Command ini hanya untuk developer bot',
-		owner: 'Only Owner - Command ini hanya untuk owner bot',
-		premium: 'Only Premium - Command ini hanya untuk pengguna premium',
-		group: 'Group Chat - Command ini hanya bisa dipakai di dalam grup',
-		private: 'Private Chat - Command ini hanya bisa dipakai di private chat',
-		admin: 'Only Admin - Command ini hanya untuk admin grup',
-		botAdmin: 'Only Bot Admin - Command ini hanya bisa digunakan ketika bot menjadi admin',
-		unreg: 'Halo kak! 👋 Anda harus mendaftar ke database bot dulu sebelum menggunakan fitur ini\nCara daftarnya tulis .daftar Nama.umur',
-		restrict: 'Restrict - Fitur restrict belum diaktifkan di chat ini',
+		rowner: 'المطور فقط - هذا الأمر مخصص لمطور البوت فقط',
+		owner: 'المالك فقط - هذا الأمر مخصص لمالك البوت فقط',
+		premium: 'المميزون فقط - هذا الأمر مخصص للمستخدمين المميزين فقط',
+		group: 'محادثة جماعية - هذا الأمر يعمل داخل المجموعات فقط',
+		private: 'محادثة خاصة - هذا الأمر يعمل في المحادثات الخاصة فقط',
+		admin: 'المشرفون فقط - هذا الأمر مخصص لمشرفي المجموعة فقط',
+		botAdmin: 'البوت مشرف فقط - يعمل هذا الأمر عندما يكون البوت مشرفًا',
+		unreg: 'مرحبًا! 👋 يجب عليك التسجيل في قاعدة بيانات البوت قبل استخدام هذه الميزة\nللتسجيل اكتب .تسجيل الاسم.العمر',
+		restrict: 'مقيّد - ميزة التقييد غير مفعّلة في هذه المحادثة',
 	}[type];
 	if (msg) return conn.reply(m.chat, msg, m);
 };
@@ -401,6 +401,6 @@ global.dfail = (type, m, conn) => {
 let file = global.__filename(import.meta.url, true);
 watchFile(file, async () => {
 	unwatchFile(file);
-	console.log(chalk.redBright("Update 'handler.js'"));
+	console.log(chalk.redBright("تم تحديث 'handler.js'"));
 	if (global.reloadHandler) console.log(await global.reloadHandler());
 });

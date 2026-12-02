@@ -5,8 +5,8 @@ let handler = async (m) => {
 	let dare = result.data.getRandom();
 	m.reply(dare);
 };
-handler.help = ['dare'];
-handler.tags = ['fun'];
-handler.command = /^(dare)$/i;
+handler.help = ['تحدي']
+handler.tags = ['ترفيه']
+handler.command = /^(تحدي|dare)$/i
 
 export default handler;

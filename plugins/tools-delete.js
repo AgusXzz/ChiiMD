@@ -1,5 +1,5 @@
 let handler = async (m, { conn, isAdmin, isBotAdmin, usedPrefix, command }) => {
-	if (!m.quoted) return m.reply(`Reply pesan yang ingin dihapus dengan caption ${usedPrefix + command}`);
+	if (!m.quoted) return m.reply(`ردّ على الرسالة التي تريد حذفها بعبارة ${usedPrefix + command}`);
 	if (m.quoted.fromMe) {
 		await m.quoted.delete();
 	} else {
@@ -11,9 +11,9 @@ let handler = async (m, { conn, isAdmin, isBotAdmin, usedPrefix, command }) => {
 	}
 };
 
-handler.help = ['del'];
-handler.tags = ['tools'];
-handler.command = /^(del|delete|hapus?)$/i;
+handler.help = ['حذف']
+handler.tags = ['أدوات']
+handler.command = /^(حذف|del|delete|hapus?)$/i
 handler.limit = false;
 
 export default handler;

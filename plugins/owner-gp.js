@@ -5,8 +5,8 @@ let exec = promisify(_exec).bind(cp);
 let handler = async (m, { usedPrefix, command, text }) => {
 	let ar = Object.keys(plugins);
 	let ar1 = ar.map((v) => v.replace('.js', ''));
-	if (!text) throw `uhm.. where the text?\n\nexample:\n${usedPrefix + command} info`;
-	if (!ar1.includes(text)) throw `*🗃️ NOT FOUND!*\n==================================\n\n${ar1.map((v) => ' ' + v).join`\n`}`;
+	if (!text) throw `مم.. أين النص؟\n\nمثال:\n${usedPrefix + command} معلومات`;
+	if (!ar1.includes(text)) throw `*🗃️ غير موجود!*\n==================================\n\n${ar1.map((v) => ' ' + v).join`\n`}`;
 	let o;
 	try {
 		o = await exec('cat plugins/' + text + '.js');
@@ -18,9 +18,9 @@ let handler = async (m, { usedPrefix, command, text }) => {
 		if (stderr.trim()) m.reply(stderr);
 	}
 };
-handler.help = ['getplugin'].map((v) => v + ' <text>');
-handler.tags = ['owner'];
-handler.command = /^(getplugin|gp)$/i;
+handler.help = ['جلب_إضافة <النص>']
+handler.tags = ['مالك']
+handler.command = /^(جلب_إضافة|getplugin|gp)$/i
 handler.owner = true;
 
 export default handler;

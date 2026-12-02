@@ -4,14 +4,14 @@ let Reg = /\|?(.*)([.|] *?)([0-9]*)$/i;
 let handler = async function (m, { text, usedPrefix }) {
 	let user = global.db.data.users[m.sender];
 	const pp = await conn.profilePictureUrl(m.sender, 'image', 'buffer');
-	if (user.registered === true) throw `You Have Already Registered In The Database, Do You Want To Re-Register? *${usedPrefix}unreg*`;
-	if (!Reg.test(text)) throw `Masukan Nama.Umur kamu\nContoh: .daftar Vlyyyn.17`;
+	if (user.registered === true) throw `أنت مسجل بالفعل في قاعدة البيانات، هل تريد إعادة التسجيل؟ *${usedPrefix}إلغاء_التسجيل*`;
+	if (!Reg.test(text)) throw `أدخل اسمك.عمرك\nمثال: .تسجيل أحمد.20`;
 	let [_, name, _splitter, age] = text.match(Reg);
-	if (!name) throw 'Nama Tidak Boleh Kosong';
-	if (!age) throw 'Umur Tidak Boleh Kosong';
+	if (!name) throw 'الاسم لا يجب أن يكون فارغًا';
+	if (!age) throw 'العمر لا يجب أن يكون فارغًا';
 	age = parseInt(age);
-	if (age > 50) throw 'Tua Banget amjir';
-	if (age < 12) throw 'Esempe Dilarang masuk';
+	if (age > 50) throw 'كبير في السن جدًا!';
+	if (age < 12) throw 'غير مسموح بالدخول لمن هم دون 12 سنة';
 	user.name = name.trim();
 	user.age = age;
 	user.regTime = Date.now();
@@ -21,24 +21,14 @@ let handler = async function (m, { text, usedPrefix }) {
 	user.pickaxe = 1;
 	user.pickaxedurability = 40;
 	let sn = createHash('md5').update(m.sender).digest('hex');
-	let cap = `
-─── USER INFO ───
-• Name: ${name}
-• Age: ${age} Years
-• Status: Success
-• Serial: ${sn}
-
-── STARTER PACK ──
-• Axe: 1 ( 30 Durability )
-• Pickaxe: 1 ( 40 Durability )
-`;
+	let cap = `\n─── معلومات المستخدم ───\n• الاسم: ${name}\n• العمر: ${age} سنة\n• الحالة: ناجح\n• الرقم التسلسلي: ${sn}\n\n── حزمة البداية ──\n• فأس: 1 ( متانة 30 )\n• فأس تعدين: 1 ( متانة 40 )\n`;
 	conn.adReply(m.chat, cap, pp, m, {
-		title: 'Berhasil Registrasi',
-		body: 'Kamu Adalah User Ke ' + Object.values(db.data.users).filter((v) => v.registered == true).length,
+		title: 'تم التسجيل بنجاح',
+		body: 'أنت المستخدم رقم ' + Object.values(db.data.users).filter((v) => v.registered == true).length,
 	});
 };
-handler.help = ['daftar <nama>.<umur>'];
-handler.tags = ['xp'];
-handler.command = /^(daftar|verify|reg(ister)?)$/i;
+handler.help = ['تسجيل <الاسم>.<العمر>']
+handler.tags = ['مستوى']
+handler.command = /^(تسجيل|daftar|verify|reg(ister)?)$/i
 
 export default handler;

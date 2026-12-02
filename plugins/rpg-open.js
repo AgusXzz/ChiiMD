@@ -64,27 +64,30 @@ const rewards = {
 let handler = async (m, { command, args, usedPrefix }) => {
 	let user = global.db.data.users[m.sender];
 	let listCrate = Object.fromEntries(Object.entries(rewards).filter(([v]) => v && v in user));
+	const crateNames = { common: 'صندوق عادي', uncommon: 'صندوق غير عادي', mythic: 'صندوق أسطوري', legendary: 'صندوق نادر', diamond: 'ألماس', emerald: 'زمرد', pet: 'حيوان أليف' };
 	let info = `
-Pake Format *${usedPrefix}${command} [crate] [count]*
-Contoh: *${usedPrefix}${command} common 10*
+استخدم الصيغة *${usedPrefix}${command} [الصندوق] [العدد]*
+مثال: *${usedPrefix}${command} صندوق_عادي 10*
 
-Crate List: 
+قائمة الصناديق: 
 ${Object.keys(listCrate)
 	.map((v) =>
 		`
-${rpg.emoticon(v)}${v}
+${rpg.emoticon(v)}${crateNames[v] || v}
 `.trim()
 	)
 	.join('\n')}
 `.trim();
 	let type = (args[0] || '').toLowerCase();
+	const arMap = { 'صندوق_عادي': 'common', 'صندوق_غير_عادي': 'uncommon', 'صندوق_أسطوري': 'mythic', 'صندوق_نادر': 'legendary', 'ألماس': 'diamond', 'زمرد': 'emerald' };
+	type = arMap[type] || type;
 	let count = Math.floor(isNumber(args[1]) ? Math.min(Math.max(parseInt(args[1]), 1), Number.MAX_SAFE_INTEGER) : 1) * 1;
 	if (!(type in listCrate)) return m.reply(info);
 	if (user[type] < count)
 		return m.reply(
 			`
-Crates* Nggak Ada, Kamu Hanya Punya ${user[type]} *${type} Crate*
-Ketik *${usedPrefix}buy ${type} ${count - user[type]}* Untuk Membeli
+*الصناديق* غير موجودة، لديك فقط ${user[type]} *${crateNames[type] || type}*
+اكتب *${usedPrefix}شراء ${type} ${count - user[type]}* للشراء
 `.trim()
 		);
 	// TODO: add pet crate
@@ -102,7 +105,7 @@ Ketik *${usedPrefix}buy ${type} ${count - user[type]}* Untuk Membeli
 	user[type] -= count * 1;
 	m.reply(
 		`
-Kamu Membuka Sebanyak *${count}* ${type} Crate Dan Mendapatkan
+فتحت *${count}* من ${crateNames[type] || type} وحصلت على
 ${Object.keys(crateReward)
 	.filter((v) => v && crateReward[v] && !/legendary|pet|mythic|diamond|emerald/i.test(v))
 	.map((reward) =>
@@ -121,19 +124,19 @@ ${Object.keys(crateReward)
 	if (mythic || diamond)
 		m.reply(
 			`
-Selamat Kamu Mendapatkan ${diamond ? `*${diamond} Diamond*` : ''}${diamond && mythic ? 'Dan ' : ''}${mythic ? `*${mythic}* Mythic` : ''}
+تهانينا، حصلت على ${diamond ? `*${diamond} Diamond*` : ''}${diamond && mythic ? 'و' : ''}${mythic ? `*${mythic}* Mythic` : ''}
 `.trim()
 		);
 	if (pet || legendary || emerald)
 		m.reply(
 			`
-Selamat Kamu Mendapatkan ${pet ? `*${pet}* Pet` : ''}${pet && legendary && emerald ? ', ' : (pet && legendary) || (legendary && emerald) || (emerald && pet) ? 'Dan ' : ''}${legendary ? `*${legendary}* Legendary` : ''}${pet && legendary && emerald ? 'Dan ' : ''}${emerald ? `*${emerald}* Emerald` : ''}
+تهانينا، حصلت على ${pet ? `*${pet}* Pet` : ''}${pet && legendary && emerald ? '، ' : (pet && legendary) || (legendary && emerald) || (emerald && pet) ? 'و' : ''}${legendary ? `*${legendary}* Legendary` : ''}${pet && legendary && emerald ? 'و' : ''}${emerald ? `*${emerald}* Emerald` : ''}
 `.trim()
 		);
 };
-handler.help = ['open'];
-handler.tags = ['rpg'];
-handler.command = /^(open|buka|gacha)$/i;
+handler.help = ['فتح_صناديق'];
+handler.tags = ['مغامرات'];
+handler.command = /^(فتح_صناديق|open|buka|gacha)$/i;
 
 export default handler;
 

@@ -3,18 +3,18 @@ let handler = async (m) => {
 	let user = global.db.data.users[m.sender];
 	let now = Date.now();
 	let timers = cooldown - (now - user.lastmining);
-	if (user.stamina < 20) return m.reply('Kamu Kelelahan\nHeal Terlebih dahulu supaya bisa menambang.');
-	if (user.pickaxe < 1) return m.reply('Mau mining ga punya pickaxe 🗿');
-	if (now - user.lastmining <= cooldown) return m.reply(`Kamu Sudah Menambang!!, Tunggu selama *🕐${timers.toTimeString()}*`);
+	if (user.stamina < 20) return m.reply('أنت متعب\nعالج نفسك أولًا لتتمكن من التعدين.');
+	if (user.pickaxe < 1) return m.reply('تريد التعدين وليس لديك فأس تعدين 🗿');
+	if (now - user.lastmining <= cooldown) return m.reply(`لقد عدّنت بالفعل!!، انتظر *🕐${timers.toTimeString()}*`);
 	const rewards = reward();
-	let text = 'Kamu Telah Menambang dan tersesat';
+	let text = 'لقد عدّنت وتوهت';
 	for (const lost in rewards.lost)
 		if (user[lost]) {
 			const total = rewards.lost[lost].getRandom();
 			user[lost] -= total * 1;
 			if (total) text += `\n*${global.rpg.emoticon(lost)}${lost}:* ${toRupiah(total)}`;
 		}
-	text += '\n\nTapi Kamu Mendapatkan';
+	text += '\n\nلكنك حصلت على';
 	for (const rewardItem in rewards.reward)
 		if (rewardItem in user) {
 			const total = rewards.reward[rewardItem].getRandom();
@@ -24,9 +24,9 @@ let handler = async (m) => {
 	m.reply(text);
 	user.lastmining = now;
 };
-handler.help = ['mining'];
-handler.tags = ['rpg'];
-handler.command = /^(mining)$/i;
+handler.help = ['تعدين']
+handler.tags = ['مغامرات']
+handler.command = /^(تعدين|mining)$/i
 handler.register = true;
 handler.group = true;
 export default handler;

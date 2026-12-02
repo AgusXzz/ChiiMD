@@ -1,34 +1,34 @@
 import axios from 'axios';
 
 let handler = async (m, { usedPrefix, command, text }) => {
-	if (!text) throw `Usage: ${usedPrefix + command} Ela Vira Mortal`;
+	if (!text) throw `الاستخدام: ${usedPrefix + command} كلمة البحث`;
 	m.react('🔁');
 	try {
 		const res = await yts(text);
 		const Audio = res.map((item) => ({
 			title: item.title,
 			description: `🕛 ${item.duration} | 👤 ${item.channel}`,
-			id: `${usedPrefix}yta ${item.url}`,
+			id: `${usedPrefix}يوتيوب_صوت ${item.url}`,
 		}));
 		const Video = res.map((item) => ({
 			title: item.title,
 			description: `🕛 ${item.duration} | 👤 ${item.channel}`,
-			id: `${usedPrefix}ytv ${item.url}`,
+			id: `${usedPrefix}يوتيوب_فيديو ${item.url}`,
 		}));
 
 		conn.sendButton(
 			m.chat,
 			{
-				text: `Hasil pencarian dari "${text}"`,
+				text: `نتائج البحث عن "${text}"`,
 				footer: global.namebot,
 				buttons: [
 					{
 						name: 'single_select',
 						buttonParamsJson: JSON.stringify({
-							title: 'Audio (MP3)',
+							title: 'صوت (MP3)',
 							sections: [
 								{
-									title: 'Daftar Audio',
+									title: 'قائمة الصوتيات',
 									rows: Audio,
 								},
 							],
@@ -37,10 +37,10 @@ let handler = async (m, { usedPrefix, command, text }) => {
 					{
 						name: 'single_select',
 						buttonParamsJson: JSON.stringify({
-							title: 'Video (MP4)',
+							title: 'فيديو (MP4)',
 							sections: [
 								{
-									title: 'Daftar Video',
+									title: 'قائمة الفيديوهات',
 									rows: Video,
 								},
 							],
@@ -49,8 +49,8 @@ let handler = async (m, { usedPrefix, command, text }) => {
 				],
 				messageParamsJson: JSON.stringify({
 					bottom_sheet: {
-						list_title: 'YouTube Downloader',
-						button_title: 'Pilih Format',
+						list_title: 'تحميل من يوتيوب',
+						button_title: 'اختر الصيغة',
 						in_thread_buttons_limit: 1,
 					},
 				}),
@@ -61,9 +61,9 @@ let handler = async (m, { usedPrefix, command, text }) => {
 		return m.reply(e.message);
 	}
 };
-handler.help = ['yts'];
-handler.tags = ['downloader'];
-handler.command = /^(yts|youtubesearch)$/i;
+handler.help = ['بحث_يوتيوب']
+handler.tags = ['تحميل']
+handler.command = /^(بحث_يوتيوب|yts|youtubesearch)$/i
 handler.limit = true;
 
 export default handler;
@@ -74,7 +74,7 @@ export default handler;
  * @param {string} query - Kata kunci pencarian
  */
 async function yts(query) {
-	if (!query) throw new Error('Query is required.');
+	if (!query) throw new Error('كلمة البحث مطلوبة.');
 	const baseURL = 'https://www.devers-en-geste.fr/search';
 
 	try {

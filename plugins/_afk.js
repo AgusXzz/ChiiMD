@@ -2,10 +2,7 @@ export function before(m) {
 	let user = global.db.data.users[m.sender];
 	if (user?.afk > -1) {
 		m.reply(
-			`
-${conn.getName(m.sender)} berhenti AFK${user.afkReason ? ' setelah ' + user.afkReason : ''}
-Selama ${(new Date() - user.afk).toTimeString()}
-  `.trim()
+			`\n${conn.getName(m.sender)} عاد من الغياب${user.afkReason ? ' بعد ' + user.afkReason : ''}\nالمدة ${(new Date() - user.afk).toTimeString()}\n  `.trim()
 		);
 		user.afk = -1;
 		user.afkReason = '';
@@ -18,11 +15,7 @@ Selama ${(new Date() - user.afk).toTimeString()}
 		if (!afkTime || afkTime < 0) continue;
 		let reason = user.afkReason;
 		m.reply(
-			`
-${conn.getName(m.sender)} Jangan tag dia!
-Dia sedang AFK ${reason ? 'dengan alasan ' + reason : 'tanpa alasan'}
-Selama ${(new Date() - afkTime).toTimeString()}
-  `.trim()
+			`\n${conn.getName(m.sender)} لا تذكره!\nهو غائب ${reason ? 'بسبب ' + reason : 'بدون سبب'}\nالمدة ${(new Date() - afkTime).toTimeString()}\n  `.trim()
 		);
 	}
 	return true;

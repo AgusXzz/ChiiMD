@@ -10,10 +10,10 @@ let handler = async (m, { conn }) => {
 
 		if (user.health < 80)
 			return m.reply(
-				'Minimal 80 Health Untuk Bisa Berpetualang\nKamu Bisa Menggunakan Potion Dengan Cara *.heal*\nJika Tidak Mempunyai Potion Kamu Bisa Beli Dengan Cara *.buy potion (jumlah)*'
+				'تحتاج إلى 80 صحة على الأقل للمغامرة\nيمكنك استخدام الجرعة عبر *.علاج*\nإذا لم تكن لديك جرعة يمكنك الشراء عبر *.شراء جرعة (العدد)*'
 			);
 
-		if (diff < cooldown) return m.reply(`Kamu Sudah Berpetualang Hari Ini, Istirahat Selama *${timers}*`);
+		if (diff < cooldown) return m.reply(`لقد خضت مغامرة اليوم بالفعل، استرح لمدة *${timers}*`);
 
 		const health = Math.floor(Math.random() * 101);
 		const exp = Math.floor(Math.random() * 10000);
@@ -37,22 +37,9 @@ let handler = async (m, { conn }) => {
 		const mythic = pickRandom(_mythic);
 		const legendary = pickRandom(_legendary);
 
-		const itemrand = [`*${mythic} Peti Mistis Langka*`, `*${legendary} Peti Legendary Langka*`];
+		const itemrand = [`*${mythic} صندوق أسطوري نادر*`, `*${legendary} صندوق أسطوري شديد الندرة*`];
 
-		const str = `
-Nyawa Mu Berkurang Sebesar -${health}, Karena Kamu Berpetualang Dan Melawan ${pickRandom(['Raksasa', 'Beruang', 'Harimau', 'Macan', 'Iblis'])} Tapi Kamu Mendapatkan:
-
-*Exp:* ${exp} 
-*Uang:* ${uang}
-*Berlian:* ${diamond}
-*Emerald:* ${emerald}
-*Sampah:* ${sampah}
-${potion == 0 ? '' : '*Potion:* ' + potion}
-${common == 0 ? '' : '*Common crate:* ' + common}
-${uncommon == 0 ? '' : '*Uncommon crate:* ' + uncommon}
-
-Dan Mendapatkan ${itemrand}
-`.trim();
+		const str = `\nانخفضت صحتك بمقدار -${health}، لأنك خضت مغامرة وحاربت ${pickRandom(['عملاق', 'دب', 'نمر', 'فهد', 'شيطان'])} لكنك حصلت على:\n\n*الخبرة:* ${exp} \n*المال:* ${uang}\n*الألماس:* ${diamond}\n*الزمرد:* ${emerald}\n*القمامة:* ${sampah}\n${potion == 0 ? '' : '*جرعة:* ' + potion}\n${common == 0 ? '' : '*صندوق عادي:* ' + common}\n${uncommon == 0 ? '' : '*صندوق غير عادي:* ' + uncommon}\n\nوحصلت أيضًا على ${itemrand}\n`.trim();
 
 		conn.adReply(m.chat, str, 'https://c4.wallpaperflare.com/wallpaper/755/258/362/action-adventure-anime-chronicles-wallpaper-preview.jpg', m);
 
@@ -74,9 +61,9 @@ Dan Mendapatkan ${itemrand}
 	}
 };
 
-handler.help = ['petualang'];
-handler.tags = ['rpg'];
-handler.command = /^(petualang|adventure)$/i;
+handler.help = ['مغامرة']
+handler.tags = ['مغامرات']
+handler.command = /^(مغامرة|petualang|adventure)$/i
 handler.group = true;
 
 export default handler;
@@ -100,5 +87,5 @@ function clockString(ms) {
 	let h = isNaN(ms) ? '--' : Math.floor(ms / 3600000) % 24;
 	let m = isNaN(ms) ? '--' : Math.floor(ms / 60000) % 60;
 	let s = isNaN(ms) ? '--' : Math.floor(ms / 1000) % 60;
-	return ['\n' + d, ' *Hari*\n ', h, ' *Jam*\n ', m, ' *Menit*\n ', s, ' *Detik* '].map((v) => v.toString().padStart(2, 0)).join('');
+	return ['\n' + d, ' *يوم*\n ', h, ' *ساعة*\n ', m, ' *دقيقة*\n ', s, ' *ثانية* '].map((v) => v.toString().padStart(2, 0)).join('');
 }
